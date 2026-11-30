@@ -285,6 +285,8 @@ python build.py --install "/path/to/your/vault"   # also copies them into the va
 
 To add a color scheme, add one line of 26 hex colors to `LIGHT` or `DARK` in `build.py`.
 
+**Releasing:** bump `VERSION` in `build.py`, run `python build.py`, commit, then push a tag with the same version (`git tag 2.1.3; git push origin 2.1.3`). GitHub Actions builds the release and attaches signed build-provenance attestations.
+
 ---
 
 ## 🙏 Credits

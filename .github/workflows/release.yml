@@ -1,0 +1,46 @@
+name: Release
+
+# Push a tag that matches manifest.json's version (e.g. 2.1.2) to publish a release.
+# The theme is rebuilt from src/ here, the files get signed build-provenance
+# attestations, and the GitHub release is created with them attached.
+on:
+  push:
+    tags: ["*"]
+
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build theme.css and manifest.json from src/
+        run: python build.py
+
+      - name: Check the tag matches manifest.json
+        run: |
+          version=$(python -c "import json; print(json.load(open('manifest.json'))['version'])")
+          if [ "$version" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match manifest.json version $version" >&2
+            exit 1
+          fi
+
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: |
+            theme.css
+            manifest.json
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" theme.css manifest.json --title "Prismatica $GITHUB_REF_NAME" --generate-notes

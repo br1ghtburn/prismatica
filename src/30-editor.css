@@ -81,7 +81,7 @@ body:not(.pz-plain-decor):not(.pz-decor-accent):not(.pz-decor-cool) :is(.markdow
 }
 /* Headings, links, tags and callout titles keep their own colors */
 :is(h1, h2, h3, h4, h5, h6, a, .tag, .callout-title, th) :is(strong, em),
-.cm-header.cm-strong, .cm-header.cm-em { color: inherit !important; }
+.cm-header.cm-strong, .cm-header.cm-em { color: inherit; }
 
 /* Multi-color highlights: <mark class="red">…</mark> */
 mark.red      { background-color: rgba(var(--ctp-red), 0.3); }
@@ -98,23 +98,26 @@ mark          { color: inherit; border-radius: 3px; padding-inline: 2px; }
 
 /* Abbreviations: <abbr title="Myocardial infarction">MI</abbr> */
 abbr[title] {
-  text-decoration: underline dotted rgba(var(--ctp-accent), 0.8);
-  text-underline-offset: 3px;
+  text-decoration: none;
+  border-block-end: 1px dotted rgba(var(--ctp-accent), 0.8);
   cursor: help;
 }
 
-/* Spoiler / self-test: <span class="spoiler">answer</span> */
-.spoiler {
-  background-color: rgb(var(--ctp-surface1));
-  color: transparent;
-  border-radius: 4px;
-  padding-inline: 3px;
-  transition: color 0.15s, background-color 0.15s;
-  cursor: pointer;
-}
-.spoiler:hover, .spoiler:active, .spoiler:focus {
-  background-color: rgba(var(--ctp-accent), 0.15);
-  color: var(--text-normal);
+/* Spoiler / self-test: <span class="spoiler">answer</span>
+   (screen only, so printed notes and PDF exports show the answer) */
+@media screen {
+  .spoiler {
+    background-color: rgb(var(--ctp-surface1));
+    color: transparent;
+    border-radius: 4px;
+    padding-inline: 3px;
+    transition: color 0.15s, background-color 0.15s;
+    cursor: pointer;
+  }
+  .spoiler:hover, .spoiler:active, .spoiler:focus {
+    background-color: rgba(var(--ctp-accent), 0.15);
+    color: var(--text-normal);
+  }
 }
 
 /* Keyboard keys */

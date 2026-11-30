@@ -10,7 +10,7 @@
 
 /* Soft (default) */
 body:not(.pz-callout-outlined):not(.pz-callout-banner):not(.pz-callout-minimal) .callout {
-  background-color: rgba(var(--callout-color), 0.08);
+  background-color: var(--pz-callout-bg, rgba(var(--callout-color), 0.08));
   border-inline-start: 4px solid rgb(var(--callout-color));
 }
 
@@ -18,13 +18,13 @@ body:not(.pz-callout-outlined):not(.pz-callout-banner):not(.pz-callout-minimal) 
 body.pz-callout-outlined .callout {
   --callout-border-width: 1px;
   --callout-border-opacity: 0.55;
-  background-color: transparent;
+  background-color: var(--pz-callout-bg, transparent);
 }
 
 /* Banner */
 body.pz-callout-banner .callout {
   --callout-padding: 0;
-  background-color: rgba(var(--callout-color), 0.06);
+  background-color: var(--pz-callout-bg, rgba(var(--callout-color), 0.06));
   border: 1px solid rgba(var(--callout-color), 0.45);
   overflow: hidden;
 }
@@ -35,13 +35,18 @@ body.pz-callout-banner .callout-title {
 }
 body.pz-callout-banner .callout-content { padding: 4px 14px 8px; }
 
+/* Minimal: Obsidian's own shape, background still overridable */
+body.pz-callout-minimal .callout { background-color: var(--pz-callout-bg, rgba(var(--callout-color), 0.1)); }
+
 /* ----- Callout modifiers:  > [!note|no-icon center] ----- */
 .callout[data-callout-metadata~="no-icon"] .callout-icon { display: none; }
-.callout[data-callout-metadata~="no-bg"] { background-color: transparent !important; }
+.callout[data-callout-metadata~="no-bg"] { --pz-callout-bg: transparent; }
 .callout[data-callout-metadata~="center"] .callout-title,
 .callout[data-callout-metadata~="center"] .callout-content { text-align: center; justify-content: center; }
-.callout[data-callout-metadata~="blur"] > .callout-content { filter: blur(5px); transition: filter 0.2s; }
-.callout[data-callout-metadata~="blur"]:hover > .callout-content { filter: none; }
+@media screen {
+  .callout[data-callout-metadata~="blur"] > .callout-content { filter: blur(5px); transition: filter 0.2s; }
+  .callout[data-callout-metadata~="blur"]:hover > .callout-content { filter: none; }
+}
 .callout[data-callout-metadata~="float-right"] { float: inline-end; width: 45%; margin-inline-start: 1em; }
 
 /* ======================================================
@@ -251,7 +256,8 @@ body.pz-callout-banner .callout-content { padding: 4px 14px 8px; }
 .callout:is([data-callout="finance"], [data-callout="budget"], [data-callout="money"]) {
   --callout-color: var(--ctp-green); --callout-icon: lucide-wallet; }
 
-/* Active recall: content blurred until hovered */
+/* Active recall: content blurred until hovered (screen only — prints in full) */
+@media screen {
 body:not(.pz-no-recall-blur) .callout:is([data-callout="recall"], [data-callout="flashcard"], [data-callout="quiz"]) > .callout-content {
   filter: blur(6px);
   transition: filter 0.2s ease;
@@ -259,9 +265,9 @@ body:not(.pz-no-recall-blur) .callout:is([data-callout="recall"], [data-callout=
 body:not(.pz-no-recall-blur) .callout:is([data-callout="recall"], [data-callout="flashcard"], [data-callout="quiz"]):hover > .callout-content {
   filter: none;
 }
+}
 
 /* Print / PDF export: keep callout tints */
 @media print {
-  .callout { -webkit-print-color-adjust: exact; print-color-adjust: exact; break-inside: avoid; }
-  .callout > .callout-content { filter: none !important; }
+  .callout { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }

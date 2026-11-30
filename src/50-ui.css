@@ -1,10 +1,18 @@
 /* ---------- 50 · Checkboxes, folders, frame, tabs ---------- */
 
 /* Alternate checkbox glyph box (glyph + color come from the generated section) */
-body:not(.pz-plain-checkboxes) input.task-list-item-checkbox:checked:not([data-task="x"]):not([data-task="X"])::after {
-  -webkit-mask-image: none;
-  mask-image: none;
-  background-color: transparent;
+/* Obsidian draws its check mark in ::after; making its color transparent hides
+   it, and the glyph goes in ::before (no CSS masks needed). */
+body:not(.pz-plain-checkboxes) input.task-list-item-checkbox:checked:not([data-task="x"]):not([data-task="X"]) {
+  --checkbox-marker-color: transparent;
+  position: relative;
+}
+body:not(.pz-plain-checkboxes) input.task-list-item-checkbox:checked:not([data-task="x"]):not([data-task="X"])::before {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   color: rgb(var(--ctp-base));
   font-size: calc(var(--checkbox-size) * 0.72);
   font-weight: 800;
@@ -140,6 +148,5 @@ body.pz-folder-files-tint:not(.pz-rainbow-off) .nav-folder .nav-file-title {
 
 /* ----- Print / PDF export ----- */
 @media print {
-  .spoiler { color: inherit !important; background: none !important; }
   body.theme-dark img[alt~="invert"] { filter: none; }
 }

@@ -36,7 +36,7 @@ body .pr-modal {
 }
 body .pr-l0 { background: rgb(var(--ctp-surface0)); }
 body .pr-seg { background: rgb(var(--ctp-mantle)); }
-body .pr-seg-btn.is-active { background: rgb(var(--ctp-surface0)) !important; color: rgb(var(--ctp-text)); }
+body .pr-modal button.pr-seg-btn.is-active { color: rgb(var(--ctp-text)); }
 body .pr-tip { background: rgb(var(--ctp-crust)); border-color: rgb(var(--ctp-surface1)); }
 body .pr-hard-list { background: rgb(var(--ctp-mantle)); }
 body .pr-ans-track, body .pr-maturity { background: rgb(var(--ctp-surface0)); }
@@ -101,31 +101,32 @@ body.pz-recall-flat .pr-card {
   background: rgb(var(--ctp-mantle));
 }
 
-/* ---------- answer buttons ---------- */
-body .pr-rate { background: rgb(var(--ctp-mantle)) !important; transition: transform 0.08s ease, background-color 0.15s ease; }
-body .pr-rate:active { transform: translateY(1px); }
-body:not(.pz-recall-outline-buttons):not(.pz-recall-solid-buttons) .pr-rate-again { background: rgba(var(--ctp-red), 0.1) !important;   border-color: rgba(var(--ctp-red), 0.35) !important; }
-body:not(.pz-recall-outline-buttons):not(.pz-recall-solid-buttons) .pr-rate-hard  { background: rgba(var(--ctp-peach), 0.1) !important; border-color: rgba(var(--ctp-peach), 0.35) !important; }
-body:not(.pz-recall-outline-buttons):not(.pz-recall-solid-buttons) .pr-rate-good  { background: rgba(var(--ctp-green), 0.1) !important; border-color: rgba(var(--ctp-green), 0.35) !important; }
-body:not(.pz-recall-outline-buttons):not(.pz-recall-solid-buttons) .pr-rate-easy  { background: rgba(var(--ctp-blue), 0.1) !important;  border-color: rgba(var(--ctp-blue), 0.35) !important; }
-body:not(.pz-recall-outline-buttons):not(.pz-recall-solid-buttons) .pr-rate-again:hover { background: rgba(var(--ctp-red), 0.2) !important; }
-body:not(.pz-recall-outline-buttons):not(.pz-recall-solid-buttons) .pr-rate-hard:hover  { background: rgba(var(--ctp-peach), 0.2) !important; }
-body:not(.pz-recall-outline-buttons):not(.pz-recall-solid-buttons) .pr-rate-good:hover  { background: rgba(var(--ctp-green), 0.2) !important; }
-body:not(.pz-recall-outline-buttons):not(.pz-recall-solid-buttons) .pr-rate-easy:hover  { background: rgba(var(--ctp-blue), 0.2) !important; }
+/* ---------- answer buttons ----------
+   The plugin reads --pr-btn-* variables, so no overrides are needed. */
+body .pr-modal { --pr-btn-bg: rgb(var(--ctp-mantle)); --pr-seg-active-bg: rgb(var(--ctp-surface0)); }
+body .pr-modal button.pr-rate { transition: transform 0.08s ease, background-color 0.15s ease; }
+body .pr-modal button.pr-rate:active { transform: translateY(1px); }
 
-body.pz-recall-solid-buttons .pr-rate { border: none !important; }
-body.pz-recall-solid-buttons .pr-rate-again { background: rgb(var(--ctp-red)) !important; }
-body.pz-recall-solid-buttons .pr-rate-hard  { background: rgb(var(--ctp-peach)) !important; }
-body.pz-recall-solid-buttons .pr-rate-good  { background: rgb(var(--ctp-green)) !important; }
-body.pz-recall-solid-buttons .pr-rate-easy  { background: rgb(var(--ctp-blue)) !important; }
-body.pz-recall-solid-buttons .pr-rate :is(.pr-rate-label, .pr-rate-ivl, .pr-kbd) { color: rgb(var(--ctp-base)) !important; border-color: rgba(var(--ctp-base), 0.5); }
-body.pz-recall-solid-buttons .pr-rate:hover { filter: brightness(1.08); }
+/* Tinted (default) */
+body:not(.pz-recall-outline-buttons):not(.pz-recall-solid-buttons) .pr-rate-again { --pr-btn-bg: rgba(var(--ctp-red), 0.1);   --pr-btn-bg-hover: rgba(var(--ctp-red), 0.2);   --pr-btn-border: rgba(var(--ctp-red), 0.35); }
+body:not(.pz-recall-outline-buttons):not(.pz-recall-solid-buttons) .pr-rate-hard  { --pr-btn-bg: rgba(var(--ctp-peach), 0.1); --pr-btn-bg-hover: rgba(var(--ctp-peach), 0.2); --pr-btn-border: rgba(var(--ctp-peach), 0.35); }
+body:not(.pz-recall-outline-buttons):not(.pz-recall-solid-buttons) .pr-rate-good  { --pr-btn-bg: rgba(var(--ctp-green), 0.1); --pr-btn-bg-hover: rgba(var(--ctp-green), 0.2); --pr-btn-border: rgba(var(--ctp-green), 0.35); }
+body:not(.pz-recall-outline-buttons):not(.pz-recall-solid-buttons) .pr-rate-easy  { --pr-btn-bg: rgba(var(--ctp-blue), 0.1);  --pr-btn-bg-hover: rgba(var(--ctp-blue), 0.2);  --pr-btn-border: rgba(var(--ctp-blue), 0.35); }
 
-body.pz-recall-outline-buttons .pr-rate { background: transparent !important; border-width: 1.5px !important; }
-body.pz-recall-outline-buttons .pr-rate-again { border-color: rgb(var(--ctp-red)) !important; }
-body.pz-recall-outline-buttons .pr-rate-hard  { border-color: rgb(var(--ctp-peach)) !important; }
-body.pz-recall-outline-buttons .pr-rate-good  { border-color: rgb(var(--ctp-green)) !important; }
-body.pz-recall-outline-buttons .pr-rate-easy  { border-color: rgb(var(--ctp-blue)) !important; }
+/* Solid */
+body.pz-recall-solid-buttons .pr-rate { --pr-btn-border-width: 0; --pr-btn-text: rgb(var(--ctp-base)); --pr-btn-hover-filter: brightness(1.08); }
+body.pz-recall-solid-buttons .pr-rate-again { --pr-btn-bg: rgb(var(--ctp-red));   --pr-btn-bg-hover: rgb(var(--ctp-red)); }
+body.pz-recall-solid-buttons .pr-rate-hard  { --pr-btn-bg: rgb(var(--ctp-peach)); --pr-btn-bg-hover: rgb(var(--ctp-peach)); }
+body.pz-recall-solid-buttons .pr-rate-good  { --pr-btn-bg: rgb(var(--ctp-green)); --pr-btn-bg-hover: rgb(var(--ctp-green)); }
+body.pz-recall-solid-buttons .pr-rate-easy  { --pr-btn-bg: rgb(var(--ctp-blue));  --pr-btn-bg-hover: rgb(var(--ctp-blue)); }
+body.pz-recall-solid-buttons .pr-rate .pr-kbd { border-color: rgba(var(--ctp-base), 0.5); }
+
+/* Outline */
+body.pz-recall-outline-buttons .pr-rate { --pr-btn-bg: transparent; --pr-btn-border-width: 1.5px; }
+body.pz-recall-outline-buttons .pr-rate-again { --pr-btn-border: rgb(var(--ctp-red)); }
+body.pz-recall-outline-buttons .pr-rate-hard  { --pr-btn-border: rgb(var(--ctp-peach)); }
+body.pz-recall-outline-buttons .pr-rate-good  { --pr-btn-border: rgb(var(--ctp-green)); }
+body.pz-recall-outline-buttons .pr-rate-easy  { --pr-btn-border: rgb(var(--ctp-blue)); }
 
 /* ---------- reading view ---------- */
 body .pr-inline-card .pr-sep { color: rgb(var(--ctp-accent)); }

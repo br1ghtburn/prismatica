@@ -14,7 +14,7 @@ ROOT = pathlib.Path(__file__).parent
 SRC = ROOT / "src"
 DIST = ROOT  # theme.css + manifest.json live at the repo root (required by Obsidian)
 THEME_NAME = "Prismatica"
-VERSION = "2.1.1"
+VERSION = "2.1.2"
 
 ACCENTS = ["rosewater", "flamingo", "pink", "mauve", "red", "maroon", "peach",
            "yellow", "green", "teal", "sky", "sapphire", "blue", "lavender"]
@@ -202,15 +202,14 @@ def extras_css():
         sel = f"input.task-list-item-checkbox[data-task={css_str(ch)}]"
         out.append(f"/* [{ch}] {meaning} */")
         out.append(f"{on} {sel}:checked {{ background-color: rgb(var(--ctp-{color})); border-color: rgb(var(--ctp-{color})); }}")
-        out.append(f"{on} {sel}:checked::after {{ content: {css_str(glyph)}; }}")
+        out.append(f"{on} {sel}:checked::before {{ content: {css_str(glyph)}; }}")
 
     out.append("/* semantic tags */")
     for color, names in TAGS.items():
         sels = []
         for n in names:
             sels += [f'a.tag[href="#{n}" i]', f'a.tag[href^="#{n}/" i]', f".cm-hashtag.cm-tag-{n}"]
-        joined = ",\n".join(f"body:not(.pz-plain-tags) {s}" for s in sels)
-        out.append(joined + " {\n"
+        out.append("body:not(.pz-plain-tags) :is(" + ", ".join(sels) + ") {\n"
                    f"  --tag-color: rgb(var(--ctp-{color}));\n"
                    f"  --tag-color-hover: rgb(var(--ctp-{color}));\n"
                    f"  --tag-background: rgba(var(--ctp-{color}), 0.14);\n"
@@ -231,6 +230,27 @@ def extras_css():
     return "\n".join(out) + "\n"
 
 
+def minify(css):
+    """Strip comments and whitespace. Keeps the Style Settings block (the plugin
+    reads it from the CSS) and never touches quoted strings."""
+    import re
+    m = re.search(r"/\* @settings.*?\*/", css, re.S)
+    settings = m.group(0) if m else ""
+    css = css.replace(settings, "\x00SETTINGS\x00")
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    parts = re.split(r"(\"(?:\\.|[^\"\\])*\"|'(?:\\.|[^'\\])*')", css)
+    for i in range(0, len(parts), 2):
+        p = re.sub(r"\s+", " ", parts[i])
+        p = re.sub(r"\s*([{};,>])\s*", r"\1", p)
+        p = re.sub(r":\s+", ":", p)
+        p = p.replace(";}", "}")
+        parts[i] = p
+    css = "".join(parts).strip().replace("\x00SETTINGS\x00", "\n" + settings + "\n")
+    header = (f"/* {THEME_NAME} {VERSION} — https://github.com/br1ghtburn/prismatica — MIT License.\n"
+              "   Palettes: Catppuccin (MIT) and other open color schemes. Readable source: src/ in the repository. */\n")
+    return header + css + "\n"
+
+
 def main():
     subs = settings_substitutions()
     parts = []
@@ -244,7 +264,10 @@ def main():
     parts.append(extras_css())
     css = "\n".join(parts)
     assert "{{" not in css, "unreplaced placeholder"
+    full = len(css)
+    css = minify(css)
     (DIST / "theme.css").write_text(css, encoding="utf-8")
+    print(f"Minified {full:,} → {len(css):,} bytes")
     manifest = {"name": THEME_NAME, "version": VERSION, "minAppVersion": "1.5.0",
                 "author": "br1ghtburn", "authorUrl": "https://github.com/br1ghtburn"}
     (DIST / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
