@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <img src="./thumbnail/screenshot@3x.png" alt="Prismatica theme preview" width="760">
+  <img src="./screenshot.png" alt="Prismatica theme preview" width="760">
 </p>
 
 ---
