@@ -14,7 +14,7 @@ ROOT = pathlib.Path(__file__).parent
 SRC = ROOT / "src"
 DIST = ROOT  # theme.css + manifest.json live at the repo root (required by Obsidian)
 THEME_NAME = "Prismatica"
-VERSION = "2.1.0"
+VERSION = "2.1.1"
 
 ACCENTS = ["rosewater", "flamingo", "pink", "mauve", "red", "maroon", "peach",
            "yellow", "green", "teal", "sky", "sapphire", "blue", "lavender"]
