@@ -1,0 +1,221 @@
+/* ---------- 30 · Editor & reading view ---------- */
+
+/* Plain headings: global toggle or per-note cssclass */
+body.pz-plain-headings,
+.plain-headings {
+  --h1-color: var(--text-normal);
+  --h2-color: var(--text-normal);
+  --h3-color: var(--text-normal);
+  --h4-color: var(--text-normal);
+  --h5-color: var(--text-normal);
+  --h6-color: var(--text-normal);
+}
+
+body.pz-headings-accent {
+  --h1-color: rgb(var(--ctp-accent));
+  --h2-color: rgb(var(--ctp-accent));
+  --h3-color: rgb(var(--ctp-accent));
+  --h4-color: rgb(var(--ctp-accent));
+  --h5-color: rgb(var(--ctp-accent));
+  --h6-color: rgb(var(--ctp-accent));
+}
+body.pz-headings-fade {
+  --h1-color: rgb(var(--ctp-accent));
+  --h2-color: color-mix(in srgb, rgb(var(--ctp-accent)) 85%, rgb(var(--ctp-text)));
+  --h3-color: color-mix(in srgb, rgb(var(--ctp-accent)) 70%, rgb(var(--ctp-text)));
+  --h4-color: color-mix(in srgb, rgb(var(--ctp-accent)) 55%, rgb(var(--ctp-text)));
+  --h5-color: color-mix(in srgb, rgb(var(--ctp-accent)) 40%, rgb(var(--ctp-text)));
+  --h6-color: color-mix(in srgb, rgb(var(--ctp-accent)) 25%, rgb(var(--ctp-text)));
+}
+
+/* Heading sizes */
+body.pz-hscale-compact {
+  --h1-size: 1.5em; --h2-size: 1.32em; --h3-size: 1.18em;
+  --h4-size: 1.08em; --h5-size: 1em; --h6-size: 0.94em;
+  --inline-title-size: 1.6em;
+}
+body.pz-hscale-large {
+  --h1-size: 2.3em; --h2-size: 1.85em; --h3-size: 1.5em;
+  --h4-size: 1.28em; --h5-size: 1.12em; --h6-size: 1em;
+  --inline-title-size: 2.5em;
+}
+
+/* Fonts (a custom font typed into Style Settings sets --font-text-theme
+   directly and wins over these) */
+body.pz-font-serif     { --font-text-theme: Charter, "Iowan Old Style", "Literata", Georgia, "Times New Roman", serif; }
+body.pz-font-humanist  { --font-text-theme: "Segoe UI Variable Text", "Segoe UI", Seravek, "Gill Sans Nova", Ubuntu, Calibri, sans-serif; }
+body.pz-font-rounded   { --font-text-theme: "Nunito", "Quicksand", "SF Pro Rounded", "Varela Round", "Segoe UI", sans-serif; }
+body.pz-font-mono      { --font-text-theme: "Cascadia Code", "JetBrains Mono", "Fira Code", Consolas, monospace; }
+body.pz-hfont-serif    { --h1-font: Charter, "Iowan Old Style", Georgia, serif; --h2-font: var(--h1-font); --h3-font: var(--h1-font);
+                         --h4-font: var(--h1-font); --h5-font: var(--h1-font); --h6-font: var(--h1-font); --inline-title-font: var(--h1-font); }
+body.pz-hfont-sans     { --h1-font: var(--font-interface); --h2-font: var(--h1-font); --h3-font: var(--h1-font);
+                         --h4-font: var(--h1-font); --h5-font: var(--h1-font); --h6-font: var(--h1-font); --inline-title-font: var(--h1-font); }
+
+/* Active line */
+body.pz-active-line .markdown-source-view.mod-cm6 .cm-active:not(.HyperMD-codeblock) {
+  background-color: rgba(var(--ctp-accent), 0.07);
+  border-radius: 4px;
+}
+
+/* Optional rule under H1/H2 */
+body.pz-h1-underline .markdown-rendered h1,
+body.pz-h1-underline .markdown-rendered h2,
+body.pz-h1-underline .HyperMD-header-1,
+body.pz-h1-underline .HyperMD-header-2 {
+  border-block-end: 1px solid rgba(var(--ctp-overlay0), 0.3);
+  padding-block-end: 0.2em;
+}
+
+/* Colored bold / italic (opt out globally or per note).
+   Obsidian already paints strong/em with --bold-color / --italic-color,
+   so the toggle only swaps the variables. */
+body.pz-plain-decor,
+.plain-decor {
+  --bold-color: inherit;
+  --italic-color: inherit;
+}
+body.pz-decor-accent { --bold-color: rgb(var(--ctp-accent)); --italic-color: color-mix(in srgb, rgb(var(--ctp-accent)) 60%, rgb(var(--ctp-text))); }
+body.pz-decor-cool   { --bold-color: rgb(var(--ctp-blue));   --italic-color: rgb(var(--ctp-mauve)); }
+body:not(.pz-plain-decor):not(.pz-decor-accent):not(.pz-decor-cool) :is(.markdown-rendered, .markdown-source-view):not(.plain-decor) :is(strong em, em strong, .cm-strong.cm-em) {
+  color: rgb(var(--ctp-mauve));
+}
+/* Headings, links, tags and callout titles keep their own colors */
+:is(h1, h2, h3, h4, h5, h6, a, .tag, .callout-title, th) :is(strong, em),
+.cm-header.cm-strong, .cm-header.cm-em { color: inherit !important; }
+
+/* Multi-color highlights: <mark class="red">…</mark> */
+mark.red      { background-color: rgba(var(--ctp-red), 0.3); }
+mark.orange,
+mark.peach    { background-color: rgba(var(--ctp-peach), 0.3); }
+mark.yellow   { background-color: rgba(var(--ctp-yellow), 0.35); }
+mark.green    { background-color: rgba(var(--ctp-green), 0.3); }
+mark.teal     { background-color: rgba(var(--ctp-teal), 0.3); }
+mark.blue     { background-color: rgba(var(--ctp-blue), 0.3); }
+mark.purple,
+mark.mauve    { background-color: rgba(var(--ctp-mauve), 0.3); }
+mark.pink     { background-color: rgba(var(--ctp-pink), 0.3); }
+mark          { color: inherit; border-radius: 3px; padding-inline: 2px; }
+
+/* Abbreviations: <abbr title="Myocardial infarction">MI</abbr> */
+abbr[title] {
+  text-decoration: underline dotted rgba(var(--ctp-accent), 0.8);
+  text-underline-offset: 3px;
+  cursor: help;
+}
+
+/* Spoiler / self-test: <span class="spoiler">answer</span> */
+.spoiler {
+  background-color: rgb(var(--ctp-surface1));
+  color: transparent;
+  border-radius: 4px;
+  padding-inline: 3px;
+  transition: color 0.15s, background-color 0.15s;
+  cursor: pointer;
+}
+.spoiler:hover, .spoiler:active, .spoiler:focus {
+  background-color: rgba(var(--ctp-accent), 0.15);
+  color: var(--text-normal);
+}
+
+/* Keyboard keys */
+kbd {
+  background-color: rgb(var(--ctp-surface0));
+  border: 1px solid rgb(var(--ctp-surface1));
+  border-block-end-width: 2px;
+  border-radius: 4px;
+  padding: 0 0.35em;
+  font-size: 0.85em;
+}
+
+/* Inline code */
+.markdown-rendered :not(pre) > code,
+.cm-s-obsidian span.cm-inline-code {
+  color: rgb(var(--ctp-peach));
+  background-color: rgb(var(--ctp-mantle));
+}
+
+/* Blockquotes */
+.markdown-rendered blockquote {
+  background-color: rgba(var(--ctp-accent), 0.05);
+  border-radius: 0 6px 6px 0;
+  padding-block: 0.4em;
+}
+
+/* ---------- Tables ---------- */
+.markdown-rendered table { border-radius: 6px; overflow: hidden; }
+.markdown-rendered th { color: rgb(var(--ctp-accent)); font-weight: 650; }
+body.pz-accent-table-header { --table-header-background: rgba(var(--ctp-accent), 0.14); --table-header-background-hover: rgba(var(--ctp-accent), 0.2); }
+
+/* cssclass: img-grid — consecutive images sit side by side */
+.img-grid .internal-embed.image-embed,
+.img-grid .image-embed { display: inline-block; width: calc(50% - 6px); margin-inline-end: 6px; vertical-align: top; }
+.img-grid .image-embed img { width: 100%; }
+
+body.pz-striped-tables .markdown-rendered tbody tr:nth-child(even),
+.striped .markdown-rendered tbody tr:nth-child(even),
+.lab-table .markdown-rendered tbody tr:nth-child(even),
+body.pz-striped-tables .cm-table-widget tbody tr:nth-child(even),
+.striped .cm-table-widget tbody tr:nth-child(even),
+.lab-table .cm-table-widget tbody tr:nth-child(even) {
+  background-color: rgba(var(--ctp-overlay0), 0.07);
+}
+
+/* cssclass: wide-tables — tables span the full pane width */
+.wide-tables .markdown-rendered table,
+.wide-tables .cm-table-widget table { width: 100%; }
+
+/* cssclass: lab-table — compact, numbers line up */
+.lab-table .markdown-rendered table,
+.lab-table .cm-table-widget table { font-variant-numeric: tabular-nums; font-size: 0.92em; width: 100%; }
+.lab-table .markdown-rendered :is(td, th),
+.lab-table .cm-table-widget :is(td, th) { padding: 4px 10px; }
+
+/* Lab / vital flags: <span class="lab-hi">K 6.1</span> */
+:is(.lab-hi, .lab-lo, .lab-crit, .lab-ok) {
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+  border-radius: 4px;
+  padding-inline: 4px;
+}
+.lab-hi   { color: rgb(var(--ctp-red));   background: rgba(var(--ctp-red), 0.1); }
+.lab-hi::after   { content: " ↑"; }
+.lab-lo   { color: rgb(var(--ctp-blue));  background: rgba(var(--ctp-blue), 0.1); }
+.lab-lo::after   { content: " ↓"; }
+.lab-crit { color: rgb(var(--ctp-base));  background: rgb(var(--ctp-red)); }
+.lab-crit::after { content: " !!"; }
+.lab-ok   { color: rgb(var(--ctp-green)); background: rgba(var(--ctp-green), 0.1); }
+
+/* ---------- Images ---------- */
+/* ![[diagram.png|invert]] — invert black-on-white diagrams in dark mode */
+body.theme-dark:not(.pz-no-invert) img[alt~="invert"] { filter: invert(0.9) hue-rotate(180deg); }
+/* ![[img.png|center]], |left, |right, |round */
+img[alt~="center"] { display: block; margin-inline: auto; }
+img[alt~="left"]   { float: inline-start; margin-inline-end: 1em; }
+img[alt~="right"]  { float: inline-end; margin-inline-start: 1em; }
+img[alt~="round"]  { border-radius: 50%; }
+img[alt~="border"] { border: 1px solid rgb(var(--ctp-surface1)); border-radius: 6px; }
+
+/* ---------- Embeds ---------- */
+.markdown-embed {
+  border-inline-start: 2px solid rgba(var(--ctp-accent), 0.5);
+  background-color: rgba(var(--ctp-mantle), 0.5);
+  border-radius: 0 6px 6px 0;
+}
+
+/* ---------- Properties ---------- */
+.metadata-container {
+  background-color: rgba(var(--ctp-mantle), 0.6);
+  border: 1px solid rgb(var(--ctp-surface0));
+  border-radius: 8px;
+  padding: 6px 10px;
+}
+.hide-properties .metadata-container { display: none; }
+
+/* ---------- Misc ---------- */
+.inline-title { font-weight: 800; }
+.markdown-rendered hr, .hr .cm-line { border-color: var(--hr-color); }
+
+/* cssclass: wide — ignore readable line width for this note */
+.wide { --file-line-width: 100%; }
+/* cssclass: compact — tighter paragraphs (good for dense revision notes) */
+.compact { --p-spacing: 0.6rem; --list-spacing: 0.05em; }

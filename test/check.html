@@ -1,0 +1,39 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../theme.css">
+<style>
+ #grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;font:13px system-ui;padding:10px;background:#888}
+ .card{border-radius:8px;padding:10px}
+ .sw{display:inline-block;width:14px;height:14px;border-radius:3px;margin:1px}
+ h4{margin:0 0 4px}
+</style></head>
+<body class="theme-dark">
+<div id="probe"></div>
+<pre id="out"></pre>
+<div id="grid"></div>
+<script>
+const LIGHT = ["latte","paper","clinic","nord","gruvbox","rose-pine-dawn","everforest","solarized","sakura"];
+const DARK = ["mocha","macchiato","frappe","oled","nord","dracula","gruvbox","tokyo-night","rose-pine","everforest","kanagawa","solarized","one-dark","scrubs","midnight","graphite"];
+const ACC = ["red","peach","yellow","green","teal","sky","blue","mauve","pink"];
+window.onload = () => {
+  const b = document.body, cs = () => getComputedStyle(b);
+  const v = n => cs().getPropertyValue(n).trim();
+  const res = { rules: document.styleSheets[0].cssRules.length, problems: [] };
+  const grid = document.getElementById('grid');
+  const lum = t => { const [r,g,bb] = t.split(',').map(x=>+x/255).map(c=>c<=.03928?c/12.92:((c+.055)/1.055)**2.4); return .2126*r+.7152*g+.0722*bb; };
+  const contrast = (a,c) => { const [x,y]=[lum(a),lum(c)].sort((p,q)=>q-p); return (x+.05)/(y+.05); };
+  for (const [mode, list] of [["light",LIGHT],["dark",DARK]]) for (const k of list) {
+    b.className = `theme-${mode} pz-${mode}-${k}`;
+    const base = v('--ctp-base'), text = v('--ctp-text'), acc = v('--ctp-accent') || v('--ctp-signature');
+    const accRgb = cs().getPropertyValue('--color-accent').trim();
+    const ct = contrast(text, base).toFixed(1), ca = contrast(accRgb.replace(/rgb\(|\)/g,''), base).toFixed(1);
+    if (ct < 7 || ca < 2.5) res.problems.push(`${mode}-${k}: text ${ct}, accent ${ca}`);
+    const card = document.createElement('div'); card.className='card';
+    card.style.background = `rgb(${base})`; card.style.color = `rgb(${text})`;
+    card.innerHTML = `<h4 style="color:${accRgb}">${mode} · ${k}</h4><div>text ${ct}:1 · accent ${ca}:1</div>` +
+      ACC.map(a=>`<span class="sw" style="background:rgb(${v('--ctp-'+a)})"></span>`).join('') + '<br>' +
+      ['mantle','crust','surface0','surface1','surface2','overlay0','overlay2','subtext0'].map(a=>`<span class="sw" style="background:rgb(${v('--ctp-'+a)});outline:1px solid #8884"></span>`).join('');
+    grid.append(card);
+  }
+  document.getElementById('out').textContent = JSON.stringify(res, null, 1);
+};
+</script></body></html>

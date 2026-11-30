@@ -1,0 +1,137 @@
+/* ---------- 60 · Prismatica Recall (companion flashcard plugin) ----------
+ * The plugin ships neutral styles; these make it match every Prismatica
+ * scheme, and add the card / button styles from Style Settings.
+ */
+body .pr-modal {
+  --pr-new: rgb(var(--ctp-blue));
+  --pr-learn: rgb(var(--ctp-red));
+  --pr-review: rgb(var(--ctp-green));
+  --pr-again: rgb(var(--ctp-red));
+  --pr-hard: rgb(var(--ctp-peach));
+  --pr-good: rgb(var(--ctp-green));
+  --pr-easy: rgb(var(--ctp-blue));
+  --pr-radius: var(--pz-callout-radius, 12px);
+}
+
+/* deck colors follow the folder rainbow */
+body .pr-c0 { background: rgb(var(--ctp-red)); }      body .pr-c1 { background: rgb(var(--ctp-peach)); }
+body .pr-c2 { background: rgb(var(--ctp-yellow)); }   body .pr-c3 { background: rgb(var(--ctp-green)); }
+body .pr-c4 { background: rgb(var(--ctp-teal)); }     body .pr-c5 { background: rgb(var(--ctp-blue)); }
+body .pr-c6 { background: rgb(var(--ctp-mauve)); }    body .pr-c7 { background: rgb(var(--ctp-pink)); }
+
+body .pr-logo {
+  background: linear-gradient(135deg, rgb(var(--ctp-accent)), color-mix(in srgb, rgb(var(--ctp-accent)) 55%, rgb(var(--ctp-pink))));
+  color: rgb(var(--ctp-base));
+  box-shadow: 0 4px 14px rgba(var(--ctp-accent), 0.35);
+}
+
+/* stats: series colors checked for color-blind separation (blue · peach · mauve · teal) */
+body .pr-modal {
+  --pr-s-new: rgb(var(--ctp-blue));
+  --pr-s-learning: rgb(var(--ctp-peach));
+  --pr-s-review: rgb(var(--ctp-mauve));
+  --pr-s-young: rgb(var(--ctp-mauve));
+  --pr-s-mature: rgb(var(--ctp-teal));
+  --pr-heat: rgb(var(--ctp-accent));
+}
+body .pr-l0 { background: rgb(var(--ctp-surface0)); }
+body .pr-seg { background: rgb(var(--ctp-mantle)); }
+body .pr-seg-btn.is-active { background: rgb(var(--ctp-surface0)) !important; color: rgb(var(--ctp-text)); }
+body .pr-tip { background: rgb(var(--ctp-crust)); border-color: rgb(var(--ctp-surface1)); }
+body .pr-hard-list { background: rgb(var(--ctp-mantle)); }
+body .pr-ans-track, body .pr-maturity { background: rgb(var(--ctp-surface0)); }
+
+body .pr-folder-pick { background: rgb(var(--ctp-mantle)); border-color: rgb(var(--ctp-surface0)); }
+body .pr-folder-pick.is-filtered {
+  color: rgb(var(--ctp-accent));
+  background: rgba(var(--ctp-accent), 0.1);
+  border-color: rgba(var(--ctp-accent), 0.45);
+}
+body .pr-tile { background: rgb(var(--ctp-mantle)); }
+body .pr-tile-due    { background: rgba(var(--ctp-green), 0.08);  border-color: rgba(var(--ctp-green), 0.25); }
+body .pr-tile-new    { background: rgba(var(--ctp-blue), 0.08);   border-color: rgba(var(--ctp-blue), 0.25); }
+body .pr-tile-today  { background: rgba(var(--ctp-mauve), 0.08);  border-color: rgba(var(--ctp-mauve), 0.25); }
+body .pr-tile-today .pr-tile-num { color: rgb(var(--ctp-mauve)); }
+body .pr-tile-streak { background: rgba(var(--ctp-peach), 0.08);  border-color: rgba(var(--ctp-peach), 0.25); }
+body .pr-tile-streak .pr-tile-num { color: rgb(var(--ctp-peach)); }
+
+body .pr-deck-head { background: rgb(var(--ctp-mantle)); }
+body .pr-bar { background: linear-gradient(180deg, rgb(var(--ctp-accent)), rgba(var(--ctp-accent), 0.55)); opacity: 1; }
+
+body .pr-progress { background: rgb(var(--ctp-surface0)); }
+body .pr-progress-fill {
+  background: linear-gradient(90deg, rgb(var(--ctp-red)), rgb(var(--ctp-peach)), rgb(var(--ctp-yellow)),
+                                     rgb(var(--ctp-green)), rgb(var(--ctp-blue)), rgb(var(--ctp-mauve)));
+  background-size: 680px 100%;
+}
+
+/* ---------- card styles ---------- */
+body .pr-card {
+  background: rgb(var(--ctp-base));
+  border-color: rgb(var(--ctp-surface0));
+  box-shadow: 0 1px 0 rgba(var(--ctp-crust), 0.4), 0 10px 30px -12px rgba(var(--ctp-crust), 0.55);
+  border-block-start: 3px solid rgb(var(--ctp-accent));
+}
+body .pr-card-cloze { border-block-start-color: rgb(var(--ctp-sapphire)); }
+body .pr-card-callout { border-block-start-color: rgb(var(--ctp-pink)); }
+body .pr-card-reversed, body .pr-card-multi-rev { border-block-start-color: rgb(var(--ctp-teal)); }
+body .pr-divider {
+  background: linear-gradient(90deg, transparent, rgba(var(--ctp-accent), 0.6), transparent);
+}
+body .pr-cloze-blank { color: rgb(var(--ctp-sapphire)); border-color: rgb(var(--ctp-sapphire)); background: rgba(var(--ctp-sapphire), 0.1); }
+body .pr-cloze-answer { color: rgb(var(--ctp-sapphire)); background: rgba(var(--ctp-sapphire), 0.15); }
+
+/* Index card: lined paper with a margin rule */
+body.pz-recall-index .pr-card {
+  --pr-line: 1.6em;
+  background-color: rgb(var(--ctp-base));
+  background-image:
+    linear-gradient(90deg, transparent 38px, rgba(var(--ctp-red), 0.45) 38px, rgba(var(--ctp-red), 0.45) 39.5px, transparent 39.5px),
+    repeating-linear-gradient(180deg, transparent 0, transparent calc(var(--pr-line) - 1px), rgba(var(--ctp-blue), 0.16) calc(var(--pr-line) - 1px), rgba(var(--ctp-blue), 0.16) var(--pr-line));
+  background-position: 0 0, 0 26px;
+  padding-inline-start: 56px;
+  border-block-start-width: 1px;
+  border-color: rgb(var(--ctp-surface1));
+}
+
+/* Flat: no shadow, no colored top edge */
+body.pz-recall-flat .pr-card {
+  box-shadow: none;
+  border-block-start: 1px solid rgb(var(--ctp-surface0));
+  background: rgb(var(--ctp-mantle));
+}
+
+/* ---------- answer buttons ---------- */
+body .pr-rate { background: rgb(var(--ctp-mantle)) !important; transition: transform 0.08s ease, background-color 0.15s ease; }
+body .pr-rate:active { transform: translateY(1px); }
+body:not(.pz-recall-outline-buttons):not(.pz-recall-solid-buttons) .pr-rate-again { background: rgba(var(--ctp-red), 0.1) !important;   border-color: rgba(var(--ctp-red), 0.35) !important; }
+body:not(.pz-recall-outline-buttons):not(.pz-recall-solid-buttons) .pr-rate-hard  { background: rgba(var(--ctp-peach), 0.1) !important; border-color: rgba(var(--ctp-peach), 0.35) !important; }
+body:not(.pz-recall-outline-buttons):not(.pz-recall-solid-buttons) .pr-rate-good  { background: rgba(var(--ctp-green), 0.1) !important; border-color: rgba(var(--ctp-green), 0.35) !important; }
+body:not(.pz-recall-outline-buttons):not(.pz-recall-solid-buttons) .pr-rate-easy  { background: rgba(var(--ctp-blue), 0.1) !important;  border-color: rgba(var(--ctp-blue), 0.35) !important; }
+body:not(.pz-recall-outline-buttons):not(.pz-recall-solid-buttons) .pr-rate-again:hover { background: rgba(var(--ctp-red), 0.2) !important; }
+body:not(.pz-recall-outline-buttons):not(.pz-recall-solid-buttons) .pr-rate-hard:hover  { background: rgba(var(--ctp-peach), 0.2) !important; }
+body:not(.pz-recall-outline-buttons):not(.pz-recall-solid-buttons) .pr-rate-good:hover  { background: rgba(var(--ctp-green), 0.2) !important; }
+body:not(.pz-recall-outline-buttons):not(.pz-recall-solid-buttons) .pr-rate-easy:hover  { background: rgba(var(--ctp-blue), 0.2) !important; }
+
+body.pz-recall-solid-buttons .pr-rate { border: none !important; }
+body.pz-recall-solid-buttons .pr-rate-again { background: rgb(var(--ctp-red)) !important; }
+body.pz-recall-solid-buttons .pr-rate-hard  { background: rgb(var(--ctp-peach)) !important; }
+body.pz-recall-solid-buttons .pr-rate-good  { background: rgb(var(--ctp-green)) !important; }
+body.pz-recall-solid-buttons .pr-rate-easy  { background: rgb(var(--ctp-blue)) !important; }
+body.pz-recall-solid-buttons .pr-rate :is(.pr-rate-label, .pr-rate-ivl, .pr-kbd) { color: rgb(var(--ctp-base)) !important; border-color: rgba(var(--ctp-base), 0.5); }
+body.pz-recall-solid-buttons .pr-rate:hover { filter: brightness(1.08); }
+
+body.pz-recall-outline-buttons .pr-rate { background: transparent !important; border-width: 1.5px !important; }
+body.pz-recall-outline-buttons .pr-rate-again { border-color: rgb(var(--ctp-red)) !important; }
+body.pz-recall-outline-buttons .pr-rate-hard  { border-color: rgb(var(--ctp-peach)) !important; }
+body.pz-recall-outline-buttons .pr-rate-good  { border-color: rgb(var(--ctp-green)) !important; }
+body.pz-recall-outline-buttons .pr-rate-easy  { border-color: rgb(var(--ctp-blue)) !important; }
+
+/* ---------- reading view ---------- */
+body .pr-inline-card .pr-sep { color: rgb(var(--ctp-accent)); }
+body .pr-answer { background-color: rgba(var(--ctp-accent), 0.06); padding-inline: 3px; }
+body .pr-cloze { color: rgb(var(--ctp-sapphire)); background: rgba(var(--ctp-sapphire), 0.14); }
+body.pz-recall-no-blur :is(.pr-answer, .pr-cloze) { filter: none; }
+
+body .pr-status.is-due { color: rgb(var(--ctp-accent)); }
+body .pr-done-icon { background: rgba(var(--ctp-accent), 0.14); color: rgb(var(--ctp-accent)); }

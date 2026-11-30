@@ -1,0 +1,165 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Mock Obsidian window rendering the REAL Prismatica theme.css.
+     Query: ?mode=dark|light &cls="pz-dark-nord pz-callout-banner" &note=project|study|medical|elements|everyday|studycallouts|medcallouts &side=0 -->
+<link rel="stylesheet" href="obsidian-base.css">
+<link rel="stylesheet" href="../theme.css">
+<style>html,body{height:100%}</style>
+</head>
+<body>
+<div class="app">
+  <div class="titlebar"><div class="dots"><i style="background:#f38ba8"></i><i style="background:#f9e2af"></i><i style="background:#a6e3a1"></i></div><span id="wintitle">My Vault</span></div>
+  <div class="main">
+    <div class="ribbon" id="ribbon"></div>
+    <div class="sidebar" id="sidebar"><div class="vault">My Vault</div><div class="nav-files-container"><div id="tree"></div></div></div>
+    <div class="workspace-split mod-root">
+      <div class="workspace-tab-header-container" id="tabs"></div>
+      <div class="workspace-tab-container"><div class="workspace-leaf mod-active" style="height:100%"><div class="workspace-leaf-content"><div class="view-content">
+        <div class="markdown-preview-view markdown-rendered" id="view"><div class="markdown-preview-sizer" id="note"></div></div>
+      </div></div></div></div>
+    </div>
+  </div>
+  <div class="status-bar" id="status">412 words · 2,380 characters</div>
+</div>
+<script>
+const I = {
+  note: '<path d="M21.17 6.81a1 1 0 0 0-3.99-3.99L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"/>',
+  info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
+  bulb: '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>',
+  target: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+  scale: '<path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>',
+  steth: '<path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 12 0V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 12 0v-4"/><circle cx="20" cy="10" r="2"/>',
+  pill: '<path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/>',
+  siren: '<path d="M7 18v-6a5 5 0 1 1 10 0v6"/><path d="M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z"/><path d="M12 2v1"/><path d="m4.9 4.9.7.7"/><path d="M21 12h1"/><path d="M2 12h1"/><path d="m19.1 4.9-.7.7"/>',
+  book: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+  cal: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+  sigma: '<path d="M18 7V4H6l6 8-6 8h12v-3"/>',
+  layers: '<path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>',
+  gem: '<path d="M6 3h12l4 6-10 13L2 9Z"/><path d="M11 3 8 9l4 13 4-13-3-6"/><path d="M2 9h20"/>',
+  star: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
+  warn: '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+  thermo: '<path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/>',
+  tube: '<path d="M14.5 2v17.5c0 1.4-1.1 2.5-2.5 2.5s-2.5-1.1-2.5-2.5V2"/><path d="M8.5 2h7"/><path d="M14.5 16h-5"/>',
+  chef: '<path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><path d="M6 17h12"/>',
+  feather: '<path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><path d="M16 8 2 22"/><path d="M17.5 15H9"/>',
+  wallet: '<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',
+  pin: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+  check: '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+  code: '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>',
+  syringe: '<path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/><path d="m14 4 6 6"/>',
+  heart: '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/>',
+  ban: '<circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/>',
+  tree: '<path d="M21 12h-8M21 6H8M21 18h-8M3 6v4c0 1.1.9 2 2 2h3M3 10v6c0 1.1.9 2 2 2h3"/>',
+  dna: '<path d="M2 15c6.667-6 13.333 0 20-6"/><path d="M9 22c1.798-1.998 2.518-3.995 2.807-5.993"/><path d="M15 2c-1.798 1.998-2.518 3.995-2.807 5.993"/><path d="m17 6-2.5-2.5"/><path d="m14 8-1-1"/><path d="m7 18 2.5 2.5"/><path d="m3.5 14.5.5.5"/><path d="m20 9 .5.5"/><path d="m6.5 12.5 1 1"/><path d="m16.5 10.5 1 1"/><path d="m10 16 1.5 1.5"/>',
+  lang: '<path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/>',
+  key: '<circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/>',
+  quote: '<path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/>',
+  folder: '<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>',
+  search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+  graph: '<circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><path d="M8.6 7.5 15.4 16.5M9 6h6"/>',
+  chev: '<path d="m6 9 6 6 6-6"/>', chevr: '<path d="m9 18 6-6-6-6"/>',
+};
+const svg = (k, w = 2) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${I[k] || I.note}</svg>`;
+const ICON_OF = { note:'note', info:'info', tip:'bulb', idea:'bulb', goal:'target', decision:'scale', diagnosis:'steth', drug:'pill', medication:'pill', 'red-flag':'siren', book:'book', meeting:'cal', formula:'sigma', recall:'layers', flashcard:'layers', 'clinical-pearl':'gem', 'high-yield':'star', warning:'warn', symptoms:'thermo', labs:'tube', recipe:'chef', writing:'feather', finance:'wallet', travel:'pin', task:'check', snippet:'code', dosage:'syringe', vitals:'heart', contraindication:'ban', differential:'tree', pathophysiology:'dna', vocab:'lang', 'key-point':'key', quote:'quote', definition:'book', theorem:'sigma', mnemonic:'gem', journal:'feather', project:'folder', example:'note', success:'check', question:'info', todo:'check', summary:'note' };
+const co = (type, title, body, meta) => `<div class="callout" data-callout="${type}"${meta ? ` data-callout-metadata="${meta}"` : ''}><div class="callout-title"><div class="callout-icon">${svg(ICON_OF[type])}</div><div class="callout-title-inner">${title}</div></div>${body ? `<div class="callout-content"><p>${body}</p></div>` : ''}</div>`;
+const tag = (t) => `<a class="tag" href="#${t}">#${t}</a>`;
+const task = (c, text) => `<li class="task-list-item${c === 'x' || c === '-' ? ' is-checked' : ''}" data-task="${c === ' ' ? '' : c}"><input type="checkbox" class="task-list-item-checkbox" data-task="${c === ' ' ? '' : c}" ${c !== ' ' ? 'checked' : ''}>${text}</li>`;
+const props = (rows) => `<div class="metadata-container">${rows.map(([k, v]) => `<div class="metadata-property"><div class="metadata-property-key">${k}</div><div>${v}</div></div>`).join('')}</div>`;
+
+const NOTES = {
+  project: { title: 'Project Atlas', file: 'Projects/Project Atlas', html: () => `
+    ${props([['status', 'In progress'], ['due', 'March 14'], ['tags', tag('project') + tag('work')]])}
+    <p>Ship a local-first notes app for students. <strong>Beta goal:</strong> 200 testers, <em>no data loss</em>.</p>
+    ${co('goal', 'Q1 goal', 'Public beta by <strong>March</strong> with sync between laptop and phone.')}
+    ${co('decision', 'Store data locally with SQLite', 'Fast, works offline, and no server costs while we test.')}
+    <h2>This week</h2>
+    <ul class="contains-task-list">${task('x', 'Write the spec')}${task('/', 'Build the prototype')}${task('>', 'User interviews → next week')}${task('!', 'Fix the login bug')}${task('?', 'Which sync library?')}${task('*', 'Celebrate the launch')}</ul>
+    <pre><code><span class="token keyword">const</span> ship <span class="token operator">=</span> <span class="token function">release</span><span class="token punctuation">(</span><span class="token string">"v1.0"</span><span class="token punctuation">)</span> <span class="token comment">// 🚀 Friday</span></code></pre>` },
+  study: { title: 'Cell biology', file: 'Study/Biology/Cells', html: () => `
+    <p>${tag('flashcards/Biology')} ${tag('review')} ${tag('highyield')}</p>
+    ${co('definition', 'Organelle', 'A specialised structure inside a cell with its own job, like a tiny <strong>organ</strong>.')}
+    <h2>Organelles</h2>
+    <p>The <mark>mitochondria</mark> makes ATP, the <mark class="green">ribosome</mark> builds proteins and the <mark class="blue">nucleus</mark> stores DNA.</p>
+    ${co('formula', 'ATP yield', 'Glucose + 6 O₂ → 6 CO₂ + 6 H₂O + <strong>~30 ATP</strong>')}
+    ${co('mnemonic', 'Mitosis phases', '<strong>PMAT</strong> — <em>Prophase, Metaphase, Anaphase, Telophase</em>')}
+    ${co('recall', 'Where does protein synthesis happen?', 'On the ribosomes.')}
+    <h3>Compare</h3>
+    <table><thead><tr><th>Organelle</th><th>Job</th><th>Found in</th></tr></thead><tbody><tr><td>Chloroplast</td><td>Photosynthesis</td><td>Plants</td></tr><tr><td>Lysosome</td><td>Digestion</td><td>Animals</td></tr></tbody></table>` },
+  medical: { title: 'Septic shock', file: 'Medicine/Critical care/Septic shock', html: () => `
+    <p>${tag('disease')} ${tag('highyield')} ${tag('lab')}</p>
+    ${co('definition', 'Definition', 'Sepsis with <strong>persistent hypotension</strong> needing vasopressors and lactate &gt; 2 mmol/L.')}
+    ${co('symptoms', 'Presentation', 'Fever, tachycardia, warm peripheries, altered mental status.')}
+    ${co('labs', 'Workup', 'Lactate <span class="lab-hi">4.6</span> · WBC <span class="lab-hi">18.2</span> · Platelets <span class="lab-lo">92</span> · Glucose <span class="lab-ok">6.1</span>')}
+    ${co('drug', 'Norepinephrine', 'First-line vasopressor; titrate to MAP ≥ 65.')}
+    ${co('dosage', 'Dose', '0.05–0.5 µg/kg/min IV infusion.')}
+    ${co('red-flag', 'Red flags', 'MAP &lt; 65 despite 30 mL/kg fluids → ICU.')}
+    ${co('clinical-pearl', 'Pearl', 'A normal lactate does <strong>not</strong> rule out sepsis.')}` },
+  elements: { title: 'Formatting', file: 'Journal/Formatting', html: () => `
+    <h1>Heading 1</h1><h2>Heading 2</h2><h3>Heading 3</h3><h4>Heading 4</h4>
+    <p><strong>Bold</strong>, <em>italic</em>, <strong><em>both</em></strong>, <code>inline code</code>, <kbd>Ctrl</kbd>+<kbd>P</kbd>, <abbr title="Application programming interface">API</abbr>, <span class="spoiler">spoiler</span></p>
+    <p><mark>highlight</mark> <mark class="red">red</mark> <mark class="peach">peach</mark> <mark class="green">green</mark> <mark class="blue">blue</mark> <mark class="purple">purple</mark> <mark class="pink">pink</mark></p>
+    <p>${tag('project')}${tag('idea')}${tag('book')}${tag('journal')}${tag('code')}${tag('bug')}${tag('todo')}${tag('inbox')}</p>
+    <blockquote>Small habits compound into big results.</blockquote>
+    <ul class="contains-task-list" style="columns:2">${task(' ', 'To do')}${task('x', 'Done')}${task('/', 'In progress')}${task('-', 'Cancelled')}${task('>', 'Forwarded')}${task('<', 'Scheduled')}${task('?', 'Question')}${task('!', 'Important')}${task('*', 'Star')}${task('I', 'Idea')}${task('p', 'Pro')}${task('c', 'Con')}${task('b', 'Bookmark')}${task('l', 'Location')}${task('k', 'Key')}${task('u', 'Up')}</ul>` },
+  everyday: { title: 'Everyday callouts', file: 'Journal/Everyday', html: () => [
+    ['project', 'Project Atlas', 'Public beta by March.'], ['task', 'Next action', 'Email the designer.'], ['meeting', 'Weekly sync', 'Roadmap, hiring, blockers.'],
+    ['decision', 'Use SQLite', 'Fast and offline.'], ['journal', 'Today', 'Long walk, finished the draft.'], ['book', 'Reading notes', 'Habits compound.'],
+    ['recipe', 'Pancakes', 'Flour, milk, eggs, salt.'], ['travel', 'Kyoto', 'Fushimi Inari at sunrise.'], ['finance', 'Budget', 'Groceries 320 / 400'],
+    ['writing', 'Scene', 'A knock at midnight.'], ['snippet', 'Snippet', '<code>git commit --amend</code>'],
+  ].map(a => co(...a)).join('') },
+  studycallouts: { title: 'Study callouts', file: 'Study/Callouts', html: () => [
+    ['definition', 'Definition', 'Iatrogenic: caused by treatment.'], ['formula', 'Formula', 'F = m · a'], ['theorem', 'Theorem', 'Pythagoras: a² + b² = c²'],
+    ['vocab', 'Vocabulary', 'la biblioteca — the library'], ['key-point', 'Key point', 'One idea per card.'], ['mnemonic', 'Mnemonic', 'PMAT for mitosis'],
+    ['high-yield', 'High yield', 'Shows up on every exam.'], ['idea', 'Idea', 'Mind-map the chapter.'], ['goal', 'Goal', 'Finish chapter 4 by Friday.'],
+    ['quote', 'Quote', '“The only way to learn it is to do it.”'], ['recall', 'Quiz: capital of Japan?', 'Tokyo'],
+  ].map(a => co(...a)).join('') },
+  medcallouts: { title: 'Medical callouts', file: 'Medicine/Callouts', html: () => [
+    ['diagnosis', 'Diagnosis', 'SOFA ≥ 2 from baseline'], ['differential', 'Differential', 'Cardiogenic · hypovolemic · anaphylaxis'], ['symptoms', 'Symptoms', 'Fever, tachycardia'],
+    ['pathophysiology', 'Pathophysiology', 'Vasodilation + capillary leak'], ['labs', 'Labs', 'Lactate, cultures ×2'], ['vitals', 'Vitals', 'HR 124 · BP 82/45'],
+    ['drug', 'Medication', 'Norepinephrine'], ['dosage', 'Dosage', '0.05–0.5 µg/kg/min'], ['contraindication', 'Contraindication', 'Uncorrected hypovolemia'],
+    ['red-flag', 'Red flag', 'MAP &lt; 65 despite fluids'], ['clinical-pearl', 'Clinical pearl', 'Normal lactate ≠ no sepsis'],
+  ].map(a => co(...a)).join('') },
+};
+
+const TREE = [
+  ['Projects', ['Project Atlas', 'Website redesign'], true], ['Journal', ['2026-11-30', 'Formatting', 'Everyday'], false], ['Reading', [], false],
+  ['Study', [['Biology', ['Cells', 'Genetics']], ['History', []]], true], ['Medicine', [['Critical care', ['Septic shock']]], false],
+  ['Code', [], false], ['Recipes', [], false], ['Travel', [], false], ['Finance', [], false], ['Archive', [], false],
+];
+
+const q = new URLSearchParams(location.search);
+document.body.className = `theme-${q.get('mode') || 'dark'} ${q.get('cls') || ''}`;
+const note = NOTES[q.get('note') || 'project'];
+const openPath = note.file.split('/');
+
+function folderHTML([name, kids, open], depth, path) {
+  const p = path ? path + '/' + name : name;
+  const isOpen = open || openPath.slice(0, -1).join('/').startsWith(p);
+  const items = (isOpen ? kids : []).map(k => Array.isArray(k) ? folderHTML([k[0], k[1], false], depth + 1, p) : `<div class="tree-item nav-file"><div class="tree-item-self nav-file-title${p + '/' + k === note.file ? ' is-active' : ''}">${k}</div></div>`).join('');
+  return `<div class="tree-item nav-folder"><div class="tree-item-self nav-folder-title"><span class="collapse-icon">${svg(isOpen ? 'chev' : 'chevr', 2.4)}</span>${name}</div>${isOpen && items ? `<div class="tree-item-children">${items}</div>` : ''}</div>`;
+}
+document.getElementById('tree').innerHTML = TREE.map(f => folderHTML(f, 0, '')).join('');
+document.getElementById('ribbon').innerHTML = ['folder', 'search', 'graph', 'layers', 'cal'].map(k => svg(k)).join('');
+const tabs = [note.title, q.get('tab2') || 'Daily note'];
+document.getElementById('tabs').innerHTML = tabs.map((t, i) => `<div class="workspace-tab-header${i === 0 ? ' is-active' : ''}">${t}</div>`).join('');
+document.getElementById('note').innerHTML = `<div class="inline-title">${note.title}</div>` + note.html();
+if (q.get('side') === '0') { document.getElementById('sidebar').style.display = 'none'; document.getElementById('ribbon').style.display = 'none'; }
+if (q.get('status') === '0') document.getElementById('status').style.display = 'none';
+document.getElementById('wintitle').textContent = `${note.title} - My Vault - Obsidian`;
+if (q.get('menu')) {
+  const titles = [...document.querySelectorAll('.nav-folder-title')];
+  const target = titles.find(t => t.textContent.trim() === q.get('menu'));
+  if (target) {
+    target.style.outline = '2px solid var(--interactive-accent)';
+    const r = target.getBoundingClientRect();
+    const m = document.createElement('div');
+    m.className = 'mock-menu';
+    m.style.cssText = `position:fixed;left:${r.left + 70}px;top:${r.bottom + 4}px;z-index:9;min-width:270px;padding:5px;border-radius:9px;font-size:14px;background:var(--background-secondary-alt);border:1px solid var(--background-modifier-border-hover);box-shadow:0 14px 40px rgba(0,0,0,.45)`;
+    const it = (t, hl, icon) => `<div style="padding:6px 10px;border-radius:6px;display:flex;gap:9px;align-items:center;${hl ? 'background:var(--background-modifier-active-hover);color:var(--text-normal)' : 'color:var(--text-muted)'}">${icon ? `<span style="display:inline-flex;width:15px;height:15px">${svg(icon)}</span>` : '<span style="width:15px"></span>'}${t}</div>`;
+    const hr = '<div style="border-top:1px solid var(--background-modifier-border);margin:4px 2px"></div>';
+    m.innerHTML = it('New note', 0, 'note') + it('New folder', 0, 'folder') + hr + it('Review flashcards in folder (24)', 1, 'layers') + it('Open flashcard decks for this folder', 0, 'layers') + hr + it('Rename…', 0) + it('Delete', 0);
+    document.body.appendChild(m);
+  }
+}
+</script>
+</body></html>

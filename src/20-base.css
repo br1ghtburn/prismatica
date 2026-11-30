@@ -1,0 +1,220 @@
+/* ---------- 20 · Semantic mapping onto Obsidian variables ----------
+ * Everything below is done through Obsidian's own CSS variables rather than
+ * by restyling internal DOM. This is what keeps callouts, canvas, Bases and
+ * properties working across Obsidian updates (the root cause of most
+ * AnuPpuccin breakage after 1.13).
+ */
+body.theme-light,
+body.theme-dark {
+  /* Obsidian base ramp */
+  --color-base-00: rgb(var(--ctp-base));
+  --color-base-05: rgb(var(--ctp-base));
+  --color-base-10: rgb(var(--ctp-mantle));
+  --color-base-20: rgb(var(--ctp-mantle));
+  --color-base-25: rgb(var(--ctp-surface0));
+  --color-base-30: rgb(var(--ctp-surface0));
+  --color-base-35: rgb(var(--ctp-surface1));
+  --color-base-40: rgb(var(--ctp-surface2));
+  --color-base-50: rgb(var(--ctp-overlay0));
+  --color-base-60: rgb(var(--ctp-overlay1));
+  --color-base-70: rgb(var(--ctp-overlay2));
+  --color-base-100: rgb(var(--ctp-text));
+
+  /* Named colors (used by core plugins, canvas, graph, Bases) */
+  --color-red-rgb: var(--ctp-red);
+  --color-orange-rgb: var(--ctp-peach);
+  --color-yellow-rgb: var(--ctp-yellow);
+  --color-green-rgb: var(--ctp-green);
+  --color-cyan-rgb: var(--ctp-teal);
+  --color-blue-rgb: var(--ctp-blue);
+  --color-purple-rgb: var(--ctp-mauve);
+  --color-pink-rgb: var(--ctp-pink);
+  --color-red: rgb(var(--ctp-red));
+  --color-orange: rgb(var(--ctp-peach));
+  --color-yellow: rgb(var(--ctp-yellow));
+  --color-green: rgb(var(--ctp-green));
+  --color-cyan: rgb(var(--ctp-teal));
+  --color-blue: rgb(var(--ctp-blue));
+  --color-purple: rgb(var(--ctp-mauve));
+  --color-pink: rgb(var(--ctp-pink));
+
+  /* Accent */
+  --color-accent: rgb(var(--ctp-accent));
+  --color-accent-1: color-mix(in srgb, rgb(var(--ctp-accent)) 88%, rgb(var(--ctp-text)));
+  --color-accent-2: color-mix(in srgb, rgb(var(--ctp-accent)) 76%, rgb(var(--ctp-text)));
+  --text-accent: rgb(var(--ctp-accent));
+  --text-accent-hover: var(--color-accent-2);
+  --interactive-accent: rgb(var(--ctp-accent));
+  --interactive-accent-hover: var(--color-accent-1);
+  --text-on-accent: rgb(var(--ctp-base));
+  --text-on-accent-inverted: rgb(var(--ctp-text));
+
+  /* Surfaces */
+  --background-primary: rgb(var(--ctp-base));
+  --background-primary-alt: rgb(var(--ctp-mantle));
+  --background-secondary: rgb(var(--ctp-mantle));
+  --background-secondary-alt: rgb(var(--ctp-crust));
+  --background-modifier-border: rgb(var(--ctp-surface0));
+  --background-modifier-border-hover: rgb(var(--ctp-surface1));
+  --background-modifier-border-focus: rgb(var(--ctp-surface2));
+  --background-modifier-hover: rgba(var(--ctp-overlay0), 0.14);
+  --background-modifier-active-hover: rgba(var(--ctp-accent), 0.16);
+  --background-modifier-form-field: rgb(var(--ctp-surface0));
+  --background-modifier-error: rgb(var(--ctp-red));
+  --background-modifier-error-rgb: var(--ctp-red);
+  --background-modifier-success: rgb(var(--ctp-green));
+  --background-modifier-success-rgb: var(--ctp-green);
+  --background-modifier-message: rgb(var(--ctp-crust));
+  --divider-color: rgb(var(--ctp-surface0));
+  --titlebar-background: rgb(var(--ctp-crust));
+  --titlebar-background-focused: rgb(var(--ctp-mantle));
+  --titlebar-text-color: rgb(var(--ctp-subtext0));
+  --titlebar-text-color-focused: rgb(var(--ctp-text));
+  --ribbon-background: rgb(var(--ctp-mantle));
+  --ribbon-background-collapsed: rgb(var(--ctp-base));
+  --tab-container-background: rgb(var(--ctp-mantle));
+  --tab-background-active: rgb(var(--ctp-base));
+  --tab-text-color: rgb(var(--ctp-overlay1));
+  --tab-text-color-active: rgb(var(--ctp-subtext1));
+  --tab-text-color-focused: rgb(var(--ctp-subtext0));
+  --tab-text-color-focused-active: rgb(var(--ctp-text));
+  --tab-text-color-focused-active-current: rgb(var(--ctp-text));
+  --tab-text-color-focused-highlighted: rgb(var(--ctp-accent));
+  --status-bar-background: rgb(var(--ctp-mantle));
+  --status-bar-text-color: rgb(var(--ctp-subtext0));
+
+  /* Mono ramp — used by canvas edges/arrows. Getting these wrong is what
+     made canvas lines & arrowheads disappear (AnuPpuccin #383/#388/#394). */
+  --mono-rgb-0: var(--ctp-base);
+  --mono-rgb-100: var(--ctp-text);
+
+  /* Text */
+  --text-normal: rgb(var(--ctp-text));
+  --text-muted: rgb(var(--ctp-subtext0));
+  --text-faint: rgb(var(--ctp-overlay1));
+  --text-error: rgb(var(--ctp-red));
+  --text-success: rgb(var(--ctp-green));
+  --text-warning: rgb(var(--ctp-peach));
+  /* Selection only tints the background — never forces a text color,
+     so selected text stays readable (AnuPpuccin #364). */
+  --text-selection: rgba(var(--ctp-accent), 0.28);
+  --text-highlight-bg-rgb: var(--ctp-yellow);
+  --text-highlight-bg: rgba(var(--ctp-yellow), 0.3);
+  --caret-color: rgb(var(--ctp-accent));
+  --bold-weight: 700;
+
+  /* Links, tags, quotes */
+  --link-color: rgb(var(--ctp-accent));
+  --link-color-hover: var(--color-accent-2);
+  --link-external-color: rgb(var(--ctp-sapphire));
+  --link-external-color-hover: rgb(var(--ctp-sky));
+  --link-unresolved-color: rgb(var(--ctp-accent));
+  --link-unresolved-opacity: 0.6;
+  --link-unresolved-decoration-color: rgba(var(--ctp-accent), 0.4);
+  --tag-color: rgb(var(--ctp-accent));
+  --tag-color-hover: rgb(var(--ctp-accent));
+  --tag-background: rgba(var(--ctp-accent), 0.12);
+  --tag-background-hover: rgba(var(--ctp-accent), 0.2);
+  --tag-border-color: rgba(var(--ctp-accent), 0.18);
+  --tag-border-width: 1px;
+  --blockquote-border-color: rgb(var(--ctp-accent));
+  --blockquote-border-thickness: 3px;
+  --hr-color: rgb(var(--ctp-surface1));
+  --checkbox-color: rgb(var(--ctp-accent));
+  --checkbox-color-hover: var(--color-accent-1);
+  --checkbox-marker-color: rgb(var(--ctp-base));
+  --checkbox-border-color: rgb(var(--ctp-overlay0));
+  --checklist-done-color: rgb(var(--ctp-overlay1));
+  --list-marker-color: rgb(var(--ctp-overlay1));
+  --list-marker-color-hover: rgb(var(--ctp-accent));
+  --list-marker-color-collapsed: rgb(var(--ctp-accent));
+  --indentation-guide-color: rgba(var(--ctp-overlay0), 0.25);
+  --indentation-guide-color-active: rgba(var(--ctp-accent), 0.6);
+
+  /* Headings — defined on body so hover popovers, embeds and
+     exports inherit them too (AnuPpuccin #365). */
+  --h1-color: rgb(var(--ctp-red));
+  --h2-color: rgb(var(--ctp-peach));
+  --h3-color: rgb(var(--ctp-yellow));
+  --h4-color: rgb(var(--ctp-green));
+  --h5-color: rgb(var(--ctp-blue));
+  --h6-color: rgb(var(--ctp-mauve));
+  --inline-title-color: rgb(var(--ctp-text));
+  --bold-color: rgb(var(--ctp-peach));
+  --italic-color: rgb(var(--ctp-green));
+
+  /* Code — comments use overlay2 so they're always visible (#344) */
+  --code-background: rgb(var(--ctp-mantle));
+  --code-normal: rgb(var(--ctp-text));
+  --code-comment: rgb(var(--ctp-overlay2));
+  --code-function: rgb(var(--ctp-blue));
+  --code-important: rgb(var(--ctp-peach));
+  --code-keyword: rgb(var(--ctp-mauve));
+  --code-operator: rgb(var(--ctp-sky));
+  --code-property: rgb(var(--ctp-lavender));
+  --code-punctuation: rgb(var(--ctp-overlay2));
+  --code-string: rgb(var(--ctp-green));
+  --code-tag: rgb(var(--ctp-red));
+  --code-value: rgb(var(--ctp-peach));
+
+  /* Tables */
+  --table-border-color: rgb(var(--ctp-surface0));
+  --table-header-background: rgb(var(--ctp-mantle));
+  --table-header-background-hover: rgb(var(--ctp-surface0));
+  --table-row-background-hover: rgba(var(--ctp-accent), 0.06);
+  --table-selection: rgba(var(--ctp-accent), 0.15);
+
+  /* Graph */
+  --graph-line: rgb(var(--ctp-surface1));
+  --graph-node: rgb(var(--ctp-overlay2));
+  --graph-node-focused: rgb(var(--ctp-accent));
+  --graph-node-tag: rgb(var(--ctp-green));
+  --graph-node-attachment: rgb(var(--ctp-yellow));
+  --graph-node-unresolved: rgb(var(--ctp-overlay0));
+  --graph-text: rgb(var(--ctp-text));
+
+  /* Canvas — only palette variables; no edge/arrow DOM overrides */
+  --canvas-background: rgb(var(--ctp-base));
+  --canvas-dot-pattern: rgb(var(--ctp-surface1));
+  --canvas-color-1: var(--ctp-red);
+  --canvas-color-2: var(--ctp-peach);
+  --canvas-color-3: var(--ctp-yellow);
+  --canvas-color-4: var(--ctp-green);
+  --canvas-color-5: var(--ctp-sky);
+  --canvas-color-6: var(--ctp-mauve);
+
+  /* Built-in callout colors (Obsidian expects r, g, b triplets) */
+  --callout-default: var(--ctp-blue);
+  --callout-info: var(--ctp-blue);
+  --callout-todo: var(--ctp-blue);
+  --callout-summary: var(--ctp-teal);
+  --callout-tip: var(--ctp-teal);
+  --callout-important: var(--ctp-sapphire);
+  --callout-success: var(--ctp-green);
+  --callout-question: var(--ctp-yellow);
+  --callout-warning: var(--ctp-peach);
+  --callout-fail: var(--ctp-red);
+  --callout-error: var(--ctp-red);
+  --callout-bug: var(--ctp-maroon);
+  --callout-example: var(--ctp-mauve);
+  --callout-quote: var(--ctp-overlay1);
+
+  --pz-callout-radius: 8px;
+  --file-line-width: 750px;
+}
+
+/* Higher contrast */
+body.pz-high-contrast {
+  --text-muted: rgb(var(--ctp-subtext1));
+  --text-faint: rgb(var(--ctp-subtext0));
+  --background-modifier-border: rgb(var(--ctp-surface1));
+  --background-modifier-border-hover: rgb(var(--ctp-surface2));
+  --code-comment: rgb(var(--ctp-subtext0));
+  --link-unresolved-opacity: 0.8;
+  --tab-text-color: rgb(var(--ctp-subtext0));
+}
+
+/* Canvas / any editor: make sure the cursor is visible (AnuPpuccin #368) */
+.cm-editor .cm-content,
+.canvas-node-content .cm-content { caret-color: var(--caret-color); }
+.cm-editor .cm-cursor { border-left-color: var(--caret-color); }

@@ -1,0 +1,314 @@
+/*
+ * Prismatica — a multi-palette Obsidian theme for study & clinical notes.
+ * Written from scratch; feature set inspired by AnuPpuccin.
+ * Palettes adapted from Catppuccin (MIT) and other open color schemes.
+ * This theme: MIT.
+ *
+ * Every option has a sensible default without plugins; install the
+ * "Style Settings" community plugin to change them from a settings page.
+ */
+
+/* @settings
+name: Prismatica
+id: prismatica
+settings:
+  - id: pz-h-colors
+    title: Color scheme
+    type: heading
+    level: 1
+    collapsed: false
+  - id: pz-light-flavor
+    title: Light mode scheme
+    type: class-select
+    allowEmpty: false
+    default: pz-light-latte
+    options:
+{{LIGHT_OPTIONS}}
+  - id: pz-dark-flavor
+    title: Dark mode scheme
+    type: class-select
+    allowEmpty: false
+    default: pz-dark-mocha
+    options:
+{{DARK_OPTIONS}}
+  - id: pz-accent
+    title: Accent color
+    description: Scheme default uses each scheme's own signature color.
+    type: class-select
+    allowEmpty: false
+    default: pz-accent-default
+    options:
+{{ACCENT_OPTIONS}}
+  - id: pz-high-contrast
+    title: Higher contrast
+    description: Brighter secondary text and stronger borders.
+    type: class-toggle
+    default: false
+  - id: pz-colorful-frame
+    title: Colorful title bar
+    type: class-toggle
+    default: false
+
+  - id: pz-h-type
+    title: Typography
+    type: heading
+    level: 1
+    collapsed: true
+  - id: pz-font
+    title: Body font
+    type: class-select
+    allowEmpty: false
+    default: pz-font-default
+    options:
+      - label: Obsidian default
+        value: pz-font-default
+      - label: Serif (book-like)
+        value: pz-font-serif
+      - label: Humanist sans
+        value: pz-font-humanist
+      - label: Rounded
+        value: pz-font-rounded
+      - label: Monospace
+        value: pz-font-mono
+  - id: pz-heading-font
+    title: Heading font
+    type: class-select
+    allowEmpty: false
+    default: pz-hfont-same
+    options:
+      - label: Same as body
+        value: pz-hfont-same
+      - label: Serif
+        value: pz-hfont-serif
+      - label: Sans (bold UI font)
+        value: pz-hfont-sans
+  - id: font-text-theme
+    title: Custom body font
+    description: Any font installed on your computer (overrides the choice above). Leave empty for none.
+    type: variable-text
+    default: ""
+  - id: pz-heading-colors
+    title: Heading colors
+    type: class-select
+    allowEmpty: false
+    default: pz-headings-rainbow
+    options:
+      - label: Rainbow
+        value: pz-headings-rainbow
+      - label: Accent
+        value: pz-headings-accent
+      - label: Accent fade (H1 strong → H6 soft)
+        value: pz-headings-fade
+      - label: Plain
+        value: pz-plain-headings
+  - id: pz-heading-scale
+    title: Heading sizes
+    type: class-select
+    allowEmpty: false
+    default: pz-hscale-default
+    options:
+      - label: Default
+        value: pz-hscale-default
+      - label: Compact
+        value: pz-hscale-compact
+      - label: Large
+        value: pz-hscale-large
+  - id: pz-h1-underline
+    title: Underline H1 and H2
+    type: class-toggle
+    default: false
+  - id: pz-decor
+    title: Bold & italic colors
+    type: class-select
+    allowEmpty: false
+    default: pz-decor-warm
+    options:
+      - label: Warm (peach bold, green italic)
+        value: pz-decor-warm
+      - label: Accent
+        value: pz-decor-accent
+      - label: Cool (blue bold, mauve italic)
+        value: pz-decor-cool
+      - label: Plain
+        value: pz-plain-decor
+
+  - id: pz-h-editor
+    title: Editor & layout
+    type: heading
+    level: 1
+    collapsed: true
+  - id: file-line-width
+    title: Readable line width
+    description: Applies when "Readable line length" is on.
+    type: variable-number-slider
+    default: 750
+    min: 550
+    max: 1400
+    step: 25
+    format: px
+  - id: pz-active-line
+    title: Highlight the active line
+    type: class-toggle
+    default: false
+  - id: pz-card-layout
+    title: Card layout
+    description: Notes float as rounded cards on a darker backdrop.
+    type: class-toggle
+    default: false
+  - id: pz-dim-inactive
+    title: Dim inactive panes
+    type: class-toggle
+    default: false
+  - id: pz-tab-style
+    title: Tab style
+    type: class-select
+    allowEmpty: false
+    default: pz-tabs-default
+    options:
+      - label: Default
+        value: pz-tabs-default
+      - label: Pills
+        value: pz-tabs-pills
+      - label: Underline
+        value: pz-tabs-underline
+  - id: pz-hide-scrollbars
+    title: Hide scrollbars
+    type: class-toggle
+    default: false
+  - id: pz-hide-statusbar
+    title: Hide status bar
+    type: class-toggle
+    default: false
+
+  - id: pz-h-elements
+    title: Elements
+    type: heading
+    level: 1
+    collapsed: true
+  - id: pz-callout-style
+    title: Callout style
+    type: class-select
+    allowEmpty: false
+    default: pz-callout-soft
+    options:
+      - label: Soft (tinted, side bar)
+        value: pz-callout-soft
+      - label: Outlined
+        value: pz-callout-outlined
+      - label: Banner (filled title)
+        value: pz-callout-banner
+      - label: Minimal (Obsidian default shape)
+        value: pz-callout-minimal
+  - id: pz-callout-radius
+    title: Callout corner radius
+    type: variable-number-slider
+    default: 8
+    min: 0
+    max: 20
+    step: 1
+    format: px
+  - id: pz-no-recall-blur
+    title: Don't blur recall callouts
+    description: By default [!recall] / [!flashcard] / [!quiz] content is blurred until you hover it.
+    type: class-toggle
+    default: false
+  - id: pz-plain-checkboxes
+    title: Plain checkboxes
+    description: Turn off the alternate checkbox icons ([!], [?], [>] …).
+    type: class-toggle
+    default: false
+  - id: pz-round-checkboxes
+    title: Round checkboxes
+    type: class-toggle
+    default: false
+  - id: pz-tag-style
+    title: Tag style
+    type: class-select
+    allowEmpty: false
+    default: pz-tags-pill
+    options:
+      - label: Pill
+        value: pz-tags-pill
+      - label: Rounded square
+        value: pz-tags-square
+      - label: Text only
+        value: pz-tags-text
+  - id: pz-plain-tags
+    title: Plain tags
+    description: Turn off semantic tag colors (#drug, #disease, #symptom, #lab, #highyield …).
+    type: class-toggle
+    default: false
+  - id: pz-striped-tables
+    title: Striped tables everywhere
+    description: Per note, add the cssclass `striped`.
+    type: class-toggle
+    default: false
+  - id: pz-accent-table-header
+    title: Accent-tinted table headers
+    type: class-toggle
+    default: false
+  - id: pz-no-invert
+    title: Never invert diagrams
+    description: By default, images embedded as ![[file.png|invert]] are inverted in dark mode so black-on-white diagrams stay readable.
+    type: class-toggle
+    default: false
+
+  - id: pz-h-sidebar
+    title: Sidebar
+    type: heading
+    level: 1
+    collapsed: true
+  - id: pz-rainbow
+    title: Folder colors
+    type: class-select
+    allowEmpty: false
+    default: pz-rainbow-position
+    options:
+      - label: Rainbow by position (top-level folders)
+        value: pz-rainbow-position
+      - label: Rainbow by depth (stable in very long trees)
+        value: pz-rainbow-depth
+      - label: Accent only
+        value: pz-rainbow-accent
+      - label: Off
+        value: pz-rainbow-off
+  - id: pz-folder-files-tint
+    title: Tint file names with their folder color
+    type: class-toggle
+    default: false
+
+  - id: pz-h-recall
+    title: Flashcards (Prismatica Recall plugin)
+    type: heading
+    level: 1
+    collapsed: true
+  - id: pz-recall-card
+    title: Card style
+    type: class-select
+    allowEmpty: false
+    default: pz-recall-raised
+    options:
+      - label: Raised (accent edge)
+        value: pz-recall-raised
+      - label: Index card (lined paper)
+        value: pz-recall-index
+      - label: Flat
+        value: pz-recall-flat
+  - id: pz-recall-buttons
+    title: Answer buttons
+    type: class-select
+    allowEmpty: false
+    default: pz-recall-tinted-buttons
+    options:
+      - label: Tinted
+        value: pz-recall-tinted-buttons
+      - label: Solid
+        value: pz-recall-solid-buttons
+      - label: Outline
+        value: pz-recall-outline-buttons
+  - id: pz-recall-no-blur
+    title: Don't blur answers in notes
+    description: By default card answers and cloze words in flashcard notes stay blurred until you hover them.
+    type: class-toggle
+    default: false
+*/

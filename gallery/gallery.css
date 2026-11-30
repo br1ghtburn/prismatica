@@ -1,0 +1,45 @@
+/* Shared look for the showcase images (theme + Recall plugin). */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { overflow: hidden; }
+body {
+  font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  color: #cdd6f4;
+  background:
+    radial-gradient(ellipse 50% 60% at 88% 10%, rgba(203,166,247,.18), transparent 70%),
+    radial-gradient(ellipse 45% 55% at 5% 100%, rgba(137,180,250,.13), transparent 70%),
+    #11111b;
+  padding: 44px 56px;
+}
+.g-head { margin-bottom: 26px; }
+.g-kicker { font-size: 13px; font-weight: 700; letter-spacing: 2.4px; text-transform: uppercase; color: #9399b2; margin-bottom: 4px; }
+.g-head h1 {
+  font-size: 42px; font-weight: 800; letter-spacing: -1px; line-height: 1.1;
+  background: linear-gradient(90deg, #f38ba8, #fab387 25%, #f9e2af 45%, #a6e3a1 62%, #89b4fa 80%, #cba6f7);
+  -webkit-background-clip: text; background-clip: text; color: transparent; display: inline-block;
+}
+.g-head p { font-size: 17px; color: #a6adc8; margin-top: 6px; max-width: 1100px; }
+
+.row { display: flex; gap: 24px; align-items: flex-start; }
+.grid { display: grid; gap: 18px 16px; }
+.shot { display: flex; flex-direction: column; gap: 9px; }
+.frame {
+  position: relative; overflow: hidden; border-radius: 12px; flex: none;
+  box-shadow: 0 18px 50px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.07);
+}
+.frame iframe { border: 0; transform-origin: 0 0; display: block; pointer-events: none; }
+figcaption { font-size: 15px; color: #a6adc8; display: flex; align-items: baseline; gap: 8px; }
+figcaption b { color: #cdd6f4; font-weight: 700; }
+figcaption span { color: #7f849c; font-size: 13.5px; }
+.step { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #cba6f7; color: #1e1e2e; font-weight: 800; font-size: 13px; }
+.arrow { align-self: center; font-size: 30px; color: #585b70; }
+.pill { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 99px; border: 1px solid rgba(203,166,247,.45); background: rgba(203,166,247,.1); color: #cba6f7; }
+
+/* mock context menu */
+.menu {
+  position: absolute; z-index: 5; min-width: 250px; padding: 5px; border-radius: 9px; font-size: 14px;
+  background: #181825; border: 1px solid #45475a; box-shadow: 0 14px 40px rgba(0,0,0,.6); color: #cdd6f4;
+}
+.menu div { padding: 6px 10px; border-radius: 6px; display: flex; gap: 9px; align-items: center; color: #bac2de; }
+.menu div.hl { background: rgba(203,166,247,.18); color: #cdd6f4; }
+.menu hr { border: none; border-top: 1px solid #313244; margin: 4px 2px; }
+.menu svg { width: 15px; height: 15px; }

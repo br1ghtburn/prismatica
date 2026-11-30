@@ -1,0 +1,267 @@
+/* ---------- 40 · Callouts ----------
+ * Styles use only Obsidian's callout variables + the outer .callout /
+ * .callout-title / .callout-content boxes, which have stayed stable
+ * across versions (fixes the post-1.13 breakage, AnuPpuccin #384).
+ */
+.callout {
+  --callout-radius: var(--pz-callout-radius);
+  --callout-title-weight: 650;
+}
+
+/* Soft (default) */
+body:not(.pz-callout-outlined):not(.pz-callout-banner):not(.pz-callout-minimal) .callout {
+  background-color: rgba(var(--callout-color), 0.08);
+  border-inline-start: 4px solid rgb(var(--callout-color));
+}
+
+/* Outlined */
+body.pz-callout-outlined .callout {
+  --callout-border-width: 1px;
+  --callout-border-opacity: 0.55;
+  background-color: transparent;
+}
+
+/* Banner */
+body.pz-callout-banner .callout {
+  --callout-padding: 0;
+  background-color: rgba(var(--callout-color), 0.06);
+  border: 1px solid rgba(var(--callout-color), 0.45);
+  overflow: hidden;
+}
+body.pz-callout-banner .callout-title {
+  background-color: rgba(var(--callout-color), 0.9);
+  color: rgb(var(--ctp-base));
+  padding: 6px 14px;
+}
+body.pz-callout-banner .callout-content { padding: 4px 14px 8px; }
+
+/* ----- Callout modifiers:  > [!note|no-icon center] ----- */
+.callout[data-callout-metadata~="no-icon"] .callout-icon { display: none; }
+.callout[data-callout-metadata~="no-bg"] { background-color: transparent !important; }
+.callout[data-callout-metadata~="center"] .callout-title,
+.callout[data-callout-metadata~="center"] .callout-content { text-align: center; justify-content: center; }
+.callout[data-callout-metadata~="blur"] > .callout-content { filter: blur(5px); transition: filter 0.2s; }
+.callout[data-callout-metadata~="blur"]:hover > .callout-content { filter: none; }
+.callout[data-callout-metadata~="float-right"] { float: inline-end; width: 45%; margin-inline-start: 1em; }
+
+/* ======================================================
+ *  Medical callouts
+ * ====================================================== */
+.callout:is([data-callout="definition"], [data-callout="def"], [data-callout="term"]) {
+  --callout-color: var(--ctp-lavender); --callout-icon: lucide-book-open; }
+
+.callout:is([data-callout="diagnosis"], [data-callout="dx"]) {
+  --callout-color: var(--ctp-blue); --callout-icon: lucide-stethoscope; }
+
+.callout:is([data-callout="differential"], [data-callout="ddx"]) {
+  --callout-color: var(--ctp-sapphire); --callout-icon: lucide-list-tree; }
+
+.callout:is([data-callout="symptoms"], [data-callout="signs"], [data-callout="presentation"], [data-callout="sx"]) {
+  --callout-color: var(--ctp-peach); --callout-icon: lucide-thermometer; }
+
+.callout:is([data-callout="pathophysiology"], [data-callout="pathophys"], [data-callout="mechanism"]) {
+  --callout-color: var(--ctp-mauve); --callout-icon: lucide-dna; }
+
+.callout:is([data-callout="etiology"], [data-callout="aetiology"], [data-callout="causes"], [data-callout="risk-factors"]) {
+  --callout-color: var(--ctp-maroon); --callout-icon: lucide-crosshair; }
+
+.callout:is([data-callout="epidemiology"], [data-callout="epi"]) {
+  --callout-color: var(--ctp-teal); --callout-icon: lucide-users; }
+
+.callout:is([data-callout="history"], [data-callout="hx"]) {
+  --callout-color: var(--ctp-overlay2); --callout-icon: lucide-history; }
+
+.callout:is([data-callout="exam"], [data-callout="physical-exam"], [data-callout="pe"]) {
+  --callout-color: var(--ctp-teal); --callout-icon: lucide-hand; }
+
+.callout:is([data-callout="labs"], [data-callout="investigations"], [data-callout="workup"]) {
+  --callout-color: var(--ctp-sky); --callout-icon: lucide-test-tube; }
+
+.callout:is([data-callout="imaging"], [data-callout="radiology"]) {
+  --callout-color: var(--ctp-sapphire); --callout-icon: lucide-scan; }
+
+.callout:is([data-callout="vitals"], [data-callout="vital-signs"]) {
+  --callout-color: var(--ctp-red); --callout-icon: lucide-heart-pulse; }
+
+.callout:is([data-callout="normal-values"], [data-callout="reference-range"], [data-callout="ranges"]) {
+  --callout-color: var(--ctp-sky); --callout-icon: lucide-ruler; }
+
+.callout:is([data-callout="treatment"], [data-callout="management"], [data-callout="tx"]) {
+  --callout-color: var(--ctp-green); --callout-icon: lucide-clipboard-list; }
+
+.callout:is([data-callout="medication"], [data-callout="drug"], [data-callout="rx"], [data-callout="pharm"]) {
+  --callout-color: var(--ctp-teal); --callout-icon: lucide-pill; }
+
+.callout:is([data-callout="dosage"], [data-callout="dose"]) {
+  --callout-color: var(--ctp-yellow); --callout-icon: lucide-syringe; }
+
+.callout:is([data-callout="moa"], [data-callout="mechanism-of-action"]) {
+  --callout-color: var(--ctp-mauve); --callout-icon: lucide-cog; }
+
+.callout:is([data-callout="side-effects"], [data-callout="adverse-effects"], [data-callout="ae"]) {
+  --callout-color: var(--ctp-peach); --callout-icon: lucide-zap; }
+
+.callout:is([data-callout="contraindication"], [data-callout="contraindications"], [data-callout="ci"]) {
+  --callout-color: var(--ctp-red); --callout-icon: lucide-ban; }
+
+.callout:is([data-callout="interaction"], [data-callout="interactions"]) {
+  --callout-color: var(--ctp-maroon); --callout-icon: lucide-shuffle; }
+
+.callout:is([data-callout="red-flag"], [data-callout="emergency"], [data-callout="urgent"]) {
+  --callout-color: var(--ctp-red); --callout-icon: lucide-siren; }
+
+.callout:is([data-callout="complication"], [data-callout="complications"]) {
+  --callout-color: var(--ctp-maroon); --callout-icon: lucide-flame; }
+
+.callout:is([data-callout="prognosis"], [data-callout="outcome"]) {
+  --callout-color: var(--ctp-teal); --callout-icon: lucide-trending-up; }
+
+.callout:is([data-callout="prevention"], [data-callout="screening"]) {
+  --callout-color: var(--ctp-green); --callout-icon: lucide-shield-check; }
+
+.callout:is([data-callout="procedure"], [data-callout="surgery"]) {
+  --callout-color: var(--ctp-blue); --callout-icon: lucide-scissors; }
+
+.callout:is([data-callout="guideline"], [data-callout="protocol"]) {
+  --callout-color: var(--ctp-lavender); --callout-icon: lucide-book-marked; }
+
+.callout:is([data-callout="anatomy"]) {
+  --callout-color: var(--ctp-flamingo); --callout-icon: lucide-bone; }
+
+.callout:is([data-callout="histology"], [data-callout="microbiology"], [data-callout="micro"]) {
+  --callout-color: var(--ctp-mauve); --callout-icon: lucide-microscope; }
+
+.callout:is([data-callout="case"], [data-callout="patient"], [data-callout="vignette"]) {
+  --callout-color: var(--ctp-sapphire); --callout-icon: lucide-user; }
+
+.callout:is([data-callout="clinical-pearl"], [data-callout="pearl"]) {
+  --callout-color: var(--ctp-pink); --callout-icon: lucide-gem; }
+
+.callout:is([data-callout="mnemonic"]) {
+  --callout-color: var(--ctp-pink); --callout-icon: lucide-brain; }
+
+.callout:is([data-callout="high-yield"], [data-callout="hy"]) {
+  --callout-color: var(--ctp-yellow); --callout-icon: lucide-star; }
+
+.callout:is([data-callout="boards"], [data-callout="usmle"], [data-callout="exam-tip"]) {
+  --callout-color: var(--ctp-flamingo); --callout-icon: lucide-graduation-cap; }
+
+.callout:is([data-callout="antidote"], [data-callout="reversal"]) {
+  --callout-color: var(--ctp-green); --callout-icon: lucide-shield-plus; }
+
+.callout:is([data-callout="toxicology"], [data-callout="tox"], [data-callout="overdose"]) {
+  --callout-color: var(--ctp-maroon); --callout-icon: lucide-skull; }
+
+.callout:is([data-callout="pharmacokinetics"], [data-callout="pk"]) {
+  --callout-color: var(--ctp-sapphire); --callout-icon: lucide-timer; }
+
+.callout:is([data-callout="pediatrics"], [data-callout="peds"], [data-callout="pregnancy"], [data-callout="obstetrics"]) {
+  --callout-color: var(--ctp-pink); --callout-icon: lucide-baby; }
+
+.callout:is([data-callout="geriatrics"], [data-callout="elderly"]) {
+  --callout-color: var(--ctp-overlay2); --callout-icon: lucide-armchair; }
+
+.callout:is([data-callout="ecg"], [data-callout="ekg"], [data-callout="rhythm"]) {
+  --callout-color: var(--ctp-red); --callout-icon: lucide-activity; }
+
+.callout:is([data-callout="nursing"], [data-callout="nursing-care"], [data-callout="intervention"]) {
+  --callout-color: var(--ctp-teal); --callout-icon: lucide-heart-handshake; }
+
+.callout:is([data-callout="patient-education"], [data-callout="counseling"]) {
+  --callout-color: var(--ctp-lavender); --callout-icon: lucide-message-square-heart; }
+
+.callout:is([data-callout="genetics"], [data-callout="inheritance"]) {
+  --callout-color: var(--ctp-mauve); --callout-icon: lucide-dna; }
+
+.callout:is([data-callout="infection"], [data-callout="pathogen"], [data-callout="bug-drug"]) {
+  --callout-color: var(--ctp-green); --callout-icon: lucide-bug; }
+
+.callout:is([data-callout="calculation"], [data-callout="calc"], [data-callout="score"]) {
+  --callout-color: var(--ctp-sky); --callout-icon: lucide-calculator; }
+
+/* SOAP notes */
+.callout[data-callout="subjective"] { --callout-color: var(--ctp-blue);  --callout-icon: lucide-message-circle; }
+.callout[data-callout="objective"]  { --callout-color: var(--ctp-teal);  --callout-icon: lucide-activity; }
+.callout[data-callout="assessment"] { --callout-color: var(--ctp-mauve); --callout-icon: lucide-brain-circuit; }
+.callout[data-callout="plan"]       { --callout-color: var(--ctp-green); --callout-icon: lucide-list-checks; }
+
+/* ======================================================
+ *  General study callouts
+ * ====================================================== */
+.callout:is([data-callout="formula"], [data-callout="equation"]) {
+  --callout-color: var(--ctp-sapphire); --callout-icon: lucide-sigma; }
+.callout:is([data-callout="theorem"], [data-callout="law"], [data-callout="rule"]) {
+  --callout-color: var(--ctp-mauve); --callout-icon: lucide-landmark; }
+.callout:is([data-callout="proof"]) {
+  --callout-color: var(--ctp-overlay2); --callout-icon: lucide-check-check; }
+.callout:is([data-callout="vocab"], [data-callout="vocabulary"], [data-callout="translation"]) {
+  --callout-color: var(--ctp-lavender); --callout-icon: lucide-languages; }
+.callout:is([data-callout="key-point"], [data-callout="takeaway"], [data-callout="key"]) {
+  --callout-color: var(--ctp-yellow); --callout-icon: lucide-key-round; }
+.callout:is([data-callout="idea"]) {
+  --callout-color: var(--ctp-yellow); --callout-icon: lucide-lightbulb; }
+.callout:is([data-callout="goal"], [data-callout="objective-goal"]) {
+  --callout-color: var(--ctp-green); --callout-icon: lucide-target; }
+.callout:is([data-callout="source"], [data-callout="citation"], [data-callout="reference"]) {
+  --callout-color: var(--ctp-overlay1); --callout-icon: lucide-link; }
+.callout:is([data-callout="timeline"], [data-callout="date"]) {
+  --callout-color: var(--ctp-teal); --callout-icon: lucide-calendar; }
+.callout:is([data-callout="command"], [data-callout="terminal"]) {
+  --callout-color: var(--ctp-overlay2); --callout-icon: lucide-terminal; }
+.callout:is([data-callout="recall"], [data-callout="flashcard"], [data-callout="quiz"]) {
+  --callout-color: var(--ctp-pink); --callout-icon: lucide-layers; }
+
+/* ======================================================
+ *  Everyday callouts — projects, reading, writing, life
+ * ====================================================== */
+.callout:is([data-callout="book"], [data-callout="reading"]) {
+  --callout-color: var(--ctp-lavender); --callout-icon: lucide-book; }
+.callout:is([data-callout="article"], [data-callout="paper"]) {
+  --callout-color: var(--ctp-sapphire); --callout-icon: lucide-file-text; }
+.callout:is([data-callout="bookmark"], [data-callout="resource"], [data-callout="link"]) {
+  --callout-color: var(--ctp-sapphire); --callout-icon: lucide-bookmark; }
+.callout:is([data-callout="project"]) {
+  --callout-color: var(--ctp-mauve); --callout-icon: lucide-folder-kanban; }
+.callout:is([data-callout="task"], [data-callout="action"], [data-callout="action-item"]) {
+  --callout-color: var(--ctp-peach); --callout-icon: lucide-circle-check; }
+.callout:is([data-callout="meeting"], [data-callout="agenda"]) {
+  --callout-color: var(--ctp-blue); --callout-icon: lucide-calendar-clock; }
+.callout:is([data-callout="decision"]) {
+  --callout-color: var(--ctp-green); --callout-icon: lucide-scale; }
+.callout:is([data-callout="reminder"]) {
+  --callout-color: var(--ctp-yellow); --callout-icon: lucide-bell; }
+.callout:is([data-callout="journal"], [data-callout="diary"], [data-callout="reflection"]) {
+  --callout-color: var(--ctp-pink); --callout-icon: lucide-notebook-pen; }
+.callout:is([data-callout="habit"], [data-callout="routine"]) {
+  --callout-color: var(--ctp-green); --callout-icon: lucide-repeat; }
+.callout:is([data-callout="pros"], [data-callout="pro"]) {
+  --callout-color: var(--ctp-green); --callout-icon: lucide-thumbs-up; }
+.callout:is([data-callout="cons"], [data-callout="con"]) {
+  --callout-color: var(--ctp-red); --callout-icon: lucide-thumbs-down; }
+.callout:is([data-callout="hypothesis"], [data-callout="experiment"]) {
+  --callout-color: var(--ctp-sky); --callout-icon: lucide-flask-conical; }
+.callout:is([data-callout="snippet"], [data-callout="code"]) {
+  --callout-color: var(--ctp-teal); --callout-icon: lucide-code; }
+.callout:is([data-callout="character"], [data-callout="plot"], [data-callout="scene"], [data-callout="writing"]) {
+  --callout-color: var(--ctp-flamingo); --callout-icon: lucide-feather; }
+.callout:is([data-callout="recipe"], [data-callout="ingredients"]) {
+  --callout-color: var(--ctp-peach); --callout-icon: lucide-chef-hat; }
+.callout:is([data-callout="travel"], [data-callout="place"], [data-callout="location"]) {
+  --callout-color: var(--ctp-teal); --callout-icon: lucide-map-pin; }
+.callout:is([data-callout="finance"], [data-callout="budget"], [data-callout="money"]) {
+  --callout-color: var(--ctp-green); --callout-icon: lucide-wallet; }
+
+/* Active recall: content blurred until hovered */
+body:not(.pz-no-recall-blur) .callout:is([data-callout="recall"], [data-callout="flashcard"], [data-callout="quiz"]) > .callout-content {
+  filter: blur(6px);
+  transition: filter 0.2s ease;
+}
+body:not(.pz-no-recall-blur) .callout:is([data-callout="recall"], [data-callout="flashcard"], [data-callout="quiz"]):hover > .callout-content {
+  filter: none;
+}
+
+/* Print / PDF export: keep callout tints */
+@media print {
+  .callout { -webkit-print-color-adjust: exact; print-color-adjust: exact; break-inside: avoid; }
+  .callout > .callout-content { filter: none !important; }
+}

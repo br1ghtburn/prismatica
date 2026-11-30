@@ -1,0 +1,145 @@
+/* ---------- 50 · Checkboxes, folders, frame, tabs ---------- */
+
+/* Alternate checkbox glyph box (glyph + color come from the generated section) */
+body:not(.pz-plain-checkboxes) input.task-list-item-checkbox:checked:not([data-task="x"]):not([data-task="X"])::after {
+  -webkit-mask-image: none;
+  mask-image: none;
+  background-color: transparent;
+  color: rgb(var(--ctp-base));
+  font-size: calc(var(--checkbox-size) * 0.72);
+  font-weight: 800;
+  line-height: var(--checkbox-size);
+  text-align: center;
+  font-family: var(--font-interface);
+}
+/* Alternate states are not "done": no strikethrough, normal text color */
+body:not(.pz-plain-checkboxes) :is(li.task-list-item, .HyperMD-task-line)[data-task]:not([data-task=" "]):not([data-task="x"]):not([data-task="X"]):not([data-task="-"]) {
+  --checklist-done-decoration: none;
+  --checklist-done-color: var(--text-normal);
+  text-decoration: none;
+  color: var(--text-normal);
+}
+/* Cancelled: strikethrough + faint */
+body:not(.pz-plain-checkboxes) :is(li.task-list-item, .HyperMD-task-line)[data-task="-"] {
+  --checklist-done-decoration: line-through;
+  --checklist-done-color: var(--text-faint);
+}
+body:not(.pz-plain-checkboxes) :is(li.task-list-item[data-task="!"], .HyperMD-task-line[data-task="!"]) { font-weight: 600; }
+
+/* ----- Rainbow folders (colors come from the generated section) ----- */
+body:not(.pz-rainbow-off) .nav-folder {
+  --nav-indentation-guide-color: rgba(var(--pz-folder, var(--ctp-overlay0)), 0.4);
+}
+body:not(.pz-rainbow-off) .nav-folder > .nav-folder-title {
+  color: rgb(var(--pz-folder, var(--ctp-subtext0)));
+}
+body:not(.pz-rainbow-off) .nav-folder > .nav-folder-title .collapse-icon { color: inherit; opacity: 0.8; }
+body:not(.pz-rainbow-off) .nav-files-container > div > .nav-folder > .nav-folder-title {
+  background-color: rgba(var(--pz-folder, var(--ctp-overlay0)), 0.1);
+  font-weight: 600;
+  margin-block: 1px;
+}
+body:not(.pz-rainbow-off) .nav-files-container > div > .nav-folder > .nav-folder-title:hover {
+  background-color: rgba(var(--pz-folder, var(--ctp-overlay0)), 0.2);
+}
+body:not(.pz-rainbow-off) .nav-file-title.is-active {
+  background-color: rgba(var(--ctp-accent), 0.15);
+  color: var(--text-normal);
+}
+
+/* ----- Colorful title bar (uses Obsidian's own titlebar variables,
+         so it keeps working on new versions — AnuPpuccin #395) ----- */
+body.pz-colorful-frame {
+  --titlebar-background: rgb(var(--ctp-accent));
+  --titlebar-background-focused: rgb(var(--ctp-accent));
+  --titlebar-text-color: rgba(var(--ctp-base), 0.75);
+  --titlebar-text-color-focused: rgb(var(--ctp-base));
+  --titlebar-border-color: transparent;
+}
+body.pz-colorful-frame .titlebar-button { color: rgb(var(--ctp-base)); }
+body.pz-colorful-frame .titlebar-button:hover { background-color: rgba(var(--ctp-base), 0.18); }
+body.pz-colorful-frame .titlebar-button.mod-close:hover { background-color: rgb(var(--ctp-red)); }
+
+/* ----- Hide scrollbars: covers both the native-scrollbar mode
+         (1.13+) and the WebKit-styled one (AnuPpuccin #389) ----- */
+body.pz-hide-scrollbars,
+body.pz-hide-scrollbars * { scrollbar-width: none; }
+body.pz-hide-scrollbars ::-webkit-scrollbar { display: none; width: 0; height: 0; }
+
+/* ----- Tabs ----- */
+.workspace-tab-header.is-active { --tab-text-color-active: var(--text-normal); }
+
+body.pz-tabs-pills .workspace-tab-header-container .workspace-tab-header::before,
+body.pz-tabs-pills .workspace-tab-header-container .workspace-tab-header::after,
+body.pz-tabs-underline .workspace-tab-header-container .workspace-tab-header::before,
+body.pz-tabs-underline .workspace-tab-header-container .workspace-tab-header::after { display: none; }
+
+body.pz-tabs-pills .workspace-tab-header.is-active {
+  background-color: rgba(var(--ctp-accent), 0.16);
+  border-radius: 8px;
+  box-shadow: none;
+}
+body.pz-tabs-pills .workspace-tab-header.is-active .workspace-tab-header-inner-title { color: rgb(var(--ctp-accent)); }
+
+body.pz-tabs-underline .workspace-tab-header.is-active {
+  background-color: transparent;
+  box-shadow: inset 0 -2px 0 rgb(var(--ctp-accent));
+  border-radius: 0;
+}
+
+/* ----- Card layout ----- */
+body.pz-card-layout {
+  --tab-container-background: rgb(var(--ctp-crust));
+}
+body.pz-card-layout .workspace-split.mod-root,
+body.pz-card-layout .workspace-split.mod-root .workspace-tab-container {
+  background-color: rgb(var(--ctp-crust));
+}
+body.pz-card-layout .workspace-split.mod-root .workspace-tab-container { padding: 0 8px 8px; }
+body.pz-card-layout .workspace-split.mod-root .workspace-leaf-content {
+  border: 1px solid rgb(var(--ctp-surface0));
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(var(--ctp-crust), 0.35);
+}
+
+/* ----- Dim inactive panes ----- */
+body.pz-dim-inactive .workspace-split.mod-root .workspace-leaf:not(.mod-active) .view-content {
+  opacity: 0.55;
+  transition: opacity 0.2s;
+}
+body.pz-dim-inactive .workspace-split.mod-root .workspace-leaf:not(.mod-active):hover .view-content { opacity: 0.85; }
+
+/* ----- Hide status bar ----- */
+body.pz-hide-statusbar .status-bar { display: none; }
+
+/* ----- Round checkboxes ----- */
+body.pz-round-checkboxes { --checkbox-radius: 50%; }
+
+/* ----- Tag styles ----- */
+body.pz-tags-square { --tag-radius: 5px; }
+body.pz-tags-text {
+  --tag-background: transparent;
+  --tag-background-hover: transparent;
+  --tag-border-width: 0;
+  --tag-padding-x: 0;
+}
+body.pz-tags-text :is(a.tag, .cm-hashtag) { background-color: transparent; }
+
+/* ----- File names tinted by folder color ----- */
+body.pz-folder-files-tint:not(.pz-rainbow-off) .nav-folder .nav-file-title {
+  color: color-mix(in srgb, rgb(var(--pz-folder, var(--ctp-subtext0))) 55%, rgb(var(--ctp-text)));
+}
+
+/* ----- Kanban plugin: follow accent (AnuPpuccin #346) ----- */
+.kanban-plugin__lane {
+  border-block-start: 3px solid rgb(var(--ctp-accent));
+  border-radius: 8px;
+}
+.kanban-plugin__item { border-radius: 6px; }
+
+/* ----- Print / PDF export ----- */
+@media print {
+  .spoiler { color: inherit !important; background: none !important; }
+  body.theme-dark img[alt~="invert"] { filter: none; }
+}

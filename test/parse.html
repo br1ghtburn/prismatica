@@ -1,0 +1,16 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../theme.css"></head>
+<body class="theme-dark">
+<div class="callout" data-callout="decision" id="c1"></div>
+<div class="callout" data-callout="recipe" id="c2"></div>
+<a class="tag" href="#project/web" id="t1">x</a>
+<a class="tag" href="#book" id="t2">x</a>
+<pre id="out"></pre>
+<script>
+const g = (id, p) => getComputedStyle(document.getElementById(id)).getPropertyValue(p).trim();
+let rules=[]; try { rules = [...document.styleSheets[0].cssRules]; } catch(e) {}
+const topRules = rules.length, nested = rules.filter(r => r.cssRules).reduce((n, r) => n + r.cssRules.length, 0);
+document.getElementById('out').textContent = JSON.stringify({ topRules, nested,
+  decision: g('c1', '--callout-icon'), recipe: g('c2', '--callout-icon'),
+  project: g('t1', '--tag-color'), book: g('t2', '--tag-color') });
+</script></body></html>
